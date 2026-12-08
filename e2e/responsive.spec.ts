@@ -36,3 +36,16 @@ for (const size of SIZES) {
     });
   });
 }
+
+// Regression guard: between 768 and 1023 px the content area used to be 100% wide plus a 224 px side-rail margin,
+// which made every page scroll sideways and slid the content under the rail.
+for (const size of [{ w: 768, h: 1024 }, { w: 800, h: 360 }, { w: 1023, h: 768 }, { w: 1024, h: 768 }, { w: 1280, h: 800 }]) {
+  test(`no horizontal overflow on any page at ${size.w}x${size.h}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.w, height: size.h });
+    for (const r of ROUTES) {
+      await go(page, r);
+      await expect(page.getByRole('heading', { level: 1 }).first(), r).toBeVisible();
+      await expectNoHorizontalScroll(page, `${size.w}x${size.h} ${r}`);
+    }
+  });
+}

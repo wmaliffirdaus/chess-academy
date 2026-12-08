@@ -55,7 +55,11 @@ export default function GameReview() {
     if (!el) return;
     const root = document.documentElement;
     const apply = () => {
-      const sticky = getComputedStyle(el).position === 'sticky';
+      // Only needed when content scrolls underneath a full-width stage; side by side (wide screens, landscape phones) nothing does,
+      // and a padding as tall as the viewport would break sticky positioning.
+      const next = el.nextElementSibling as HTMLElement | null;
+      const sideBySide = !!next && next.getBoundingClientRect().left >= el.getBoundingClientRect().right - 1;
+      const sticky = getComputedStyle(el).position === 'sticky' && !sideBySide && el.getBoundingClientRect().height < window.innerHeight * 0.75;
       root.style.scrollPaddingTop = sticky ? `${Math.round((parseFloat(getComputedStyle(el).top) || 0) + el.getBoundingClientRect().height + 8)}px` : '';
       root.style.scrollPaddingBottom = '5.5rem';
     };
@@ -135,14 +139,14 @@ export default function GameReview() {
       </div>
       <h1 className="mb-3 text-xl font-bold">{game.white} vs {game.black}</h1>
 
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-start">
+      <div className="review-grid">
         {/* The board stage stays pinned in view so the position is always visible while you read, scroll or tap moves. */}
-        <section ref={stageRef} aria-label="Board" className="sticky top-[3.1rem] z-10 -mx-4 bg-mist px-4 pb-2 pt-1 shadow-[0_6px_8px_-6px_rgba(48,59,67,0.25)] md:top-4 md:mx-0 md:bg-transparent md:p-0 md:shadow-none" data-testid="board-stage">
+        <section ref={stageRef} aria-label="Board" className="review-stage" data-testid="board-stage">
           {analysis && <EvalBar cp={evalNow} />}
-          <div className="mx-auto w-[min(100%,max(18rem,calc(100dvh-21rem)))] md:w-[min(100%,calc(100dvh-11rem))]">
+          <div className="review-board">
             <ChessBoard fen={rep.fens[ply]} orientation={flip ? 'black' : 'white'} lastMove={lm ? [lm.from, lm.to] : null} lastMoveColor={tint} arrows={arrows} label="Game review board" />
           </div>
-          <div className="mx-auto mt-2 grid grid-cols-5 gap-2 md:max-w-[34rem]" role="toolbar" aria-label="Move navigation">
+          <div className="mx-auto mt-2 grid max-w-[34rem] grid-cols-5 gap-2" role="toolbar" aria-label="Move navigation">
             <button className={NAV} onClick={() => setPly(0)} disabled={ply === 0} aria-label="Start position"><ChevronsLeft size={20} /></button>
             <button className={NAV} onClick={() => setPly(Math.max(0, ply - 1))} disabled={ply === 0} aria-label="Previous move"><ChevronLeft size={22} /></button>
             <button className={NAV} onClick={() => setPly(Math.min(total, ply + 1))} disabled={ply === total} aria-label="Next move"><ChevronRight size={22} /></button>
@@ -150,7 +154,7 @@ export default function GameReview() {
             <button className={NAV} onClick={() => setFlip((f) => !f)} aria-label="Flip board"><FlipVertical2 size={19} /></button>
           </div>
           {/* One-line verdict, pinned with the board so the current move and its quality are always visible. */}
-          <div className="mx-auto mt-2 flex min-h-9 items-center gap-2 md:max-w-[34rem]" data-testid="move-verdict" aria-live="polite">
+          <div className="review-verdict mx-auto mt-2 flex min-h-9 max-w-[34rem] items-center gap-2" data-testid="move-verdict" aria-live="polite">
             <span className="san min-w-0 truncate font-bold">{ply === 0 ? 'Start position' : moveLabel(ply, parsed.sans[ply - 1])}</span>
             {review && <span className={`chip shrink-0 ${CLS_CHIP[review.cls]}`}>{CLS_LABEL[review.cls]}</span>}
             {review?.missedTactic && <span className="chip chip-gold shrink-0">Missed tactic</span>}
@@ -163,7 +167,7 @@ export default function GameReview() {
           <section className="card p-3" aria-label="Move explanation" data-testid="move-review">
             {review ? (
               <>
-                <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                <div className="review-card-head mb-1.5 flex-wrap items-center gap-2">
                   <span className="san text-lg font-bold">{moveLabel(ply, review.san)}</span>
                   <span className={`chip ${CLS_CHIP[review.cls]}`}>{CLS_LABEL[review.cls]}</span>
                   {review.missedTactic && <span className="chip chip-gold">Missed tactic</span>}

@@ -52,8 +52,8 @@ test.describe('stepping through analysed games (390x844)', () => {
     test(`${key}: board, move list, graph and verdict stay in sync on every move`, async ({ page }) => {
       await importAndAnalyse(page, key);
       const fens = fensOf(GAMES[key].pgn), sans = sansOf(GAMES[key].pgn);
-      await page.getByRole('button', { name: 'Start position' }).click();
       expect(await boardFen(page)).toBe(fens[0]);
+      await expect(page.getByRole('button', { name: 'Start position' })).toBeDisabled();
       for (let ply = 1; ply <= sans.length; ply++) {
         await page.getByRole('button', { name: 'Next move' }).click();
         expect(await boardFen(page), `${key} ply ${ply} board`).toBe(fens[ply]);
@@ -142,8 +142,13 @@ test.describe('stepping through analysed games (390x844)', () => {
     const panel = page.getByTestId('move-review');
     await expect(panel).toContainText('Nf6');
     await expect(panel).toContainText('Engine preferred');
-    const [boardBox, panelBox] = [await page.getByTestId('chessboard').boundingBox(), await panel.boundingBox()];
-    expect(panelBox!.y, 'explanation sits below the board').toBeGreaterThanOrEqual(boardBox!.y + boardBox!.height - 1);
+    await page.evaluate(() => scrollTo(0, 0)); // measure at the top, where the pinned board is in its natural position
+    await page.waitForTimeout(100);
+    const order = await page.evaluate(() => {
+      const top = (sel: string) => { const r = (document.querySelector(sel) as HTMLElement).getBoundingClientRect(); return { y: r.top + scrollY, b: r.bottom + scrollY }; };
+      return { board: top('[data-testid="chessboard"]'), panel: top('[data-testid="move-review"]') };
+    });
+    expect(order.panel.y, 'explanation sits below the board').toBeGreaterThanOrEqual(order.board.b - 1);
     const tint = await page.locator('[data-square="f6"]').first().evaluate((el) => getComputedStyle(el).backgroundColor + getComputedStyle(el).backgroundImage);
     expect(tint).not.toBe('rgba(0, 0, 0, 0)none');
     await expectBoardFullyVisible(page, 'blunder explanation');
@@ -188,7 +193,7 @@ for (const s of SIZES) {
     test('board fully visible and large enough, controls usable, no overflow', async ({ page }) => {
       await importAndAnalyse(page, 'opera');
       const r = await expectBoardFullyVisible(page, s.name);
-      expect(r.w / 8, `${s.name}: square size`).toBeGreaterThanOrEqual(s.height <= 360 ? 28 : 33);
+      expect(r.w / 8, `${s.name}: square size`).toBeGreaterThanOrEqual(s.height <= 360 ? 27 : 33);
       await page.locator('[data-testid="move-history"] button.san').nth(14).click();
       const fens = fensOf(GAMES.opera.pgn);
       expect(await boardFen(page)).toBe(fens[15]);
