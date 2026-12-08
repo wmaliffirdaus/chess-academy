@@ -106,3 +106,25 @@ describe('opening repertoire', () => {
     });
   }
 });
+
+import { puzzles } from '../src/data/puzzles';
+
+describe('puzzle library', () => {
+  it('covers every category with unique ids', () => {
+    expect(new Set(puzzles.map((p) => p.id)).size).toBe(puzzles.length);
+    const cats = ['fork', 'pin', 'skewer', 'discovered', 'double-attack', 'mate-in-1', 'mate-in-2', 'mate-in-3', 'defence', 'win-material'];
+    for (const c of cats) expect(puzzles.filter((p) => p.category === c).length, c).toBeGreaterThanOrEqual(3);
+  });
+  for (const p of puzzles) {
+    it(`${p.id}: legal solution and correct mate depth`, () => {
+      const c = new Chess(p.fen!);
+      for (const s of p.solution) expect(() => c.move(s), `${p.id} ${s}`).not.toThrow();
+      expect(p.explanation.length).toBeGreaterThan(20);
+      if (p.mateIn) {
+        expect(c.isCheckmate(), `${p.id} ends in mate`).toBe(true);
+        expect(forcedMateFirstMoves(p.fen!, p.mateIn)).toContain(p.solution[0]);
+        if (p.mateIn > 1) expect(forcedMateFirstMoves(p.fen!, p.mateIn - 1), 'not shorter').toEqual([]);
+      }
+    });
+  }
+});

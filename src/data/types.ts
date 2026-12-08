@@ -95,6 +95,8 @@ export interface Puzzle {
   explanation: string;
   /** For mate puzzles: any first move that forces mate in this many moves is accepted. */
   mateIn?: number;
+  /** Extra accepted first moves (SAN). */
+  alternatives?: string[];
 }
 
 export interface CalculationExercise {
