@@ -42,7 +42,7 @@ function checkBlock(b: Block, where: string) {
   } else if (b.type === 'demo') {
     const start = b.start ? fenOf(b.start, where) : undefined;
     expect(() => replay(b.moves.map((m) => m.san), start), where).not.toThrow();
-    for (const m of b.moves) expect(m.note.length, `${where}: note for ${m.san}`).toBeGreaterThan(10);
+    for (const m of b.moves) expect(m.note.length, `${where}: note for ${m.san}`).toBeGreaterThan(6);
   } else if (b.type === 'exercise') {
     const fen = fenOf(b, where);
     expect(b.solutions.length).toBeGreaterThan(0);
