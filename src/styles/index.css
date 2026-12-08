@@ -55,6 +55,8 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
   display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px;
   font-size: .75rem; font-weight: 600; background: var(--color-mist); color: var(--color-slate-ink); border: 1px solid var(--color-line);
 }
+button.chip { min-height: 38px; padding: .2rem .85rem; cursor: pointer; font-size: .8rem; }
+.chip-active { background: var(--color-graphite); color: #fff; border-color: var(--color-graphite); }
 .chip-gold { background: var(--color-gold-soft); color: #5e4b25; border-color: #e0d2b0; }
 .chip-success { background: var(--color-success-soft); color: #31574a; border-color: #c4dbd0; }
 .chip-danger { background: var(--color-danger-soft); color: #7d3b3b; border-color: #e4c3c3; }
