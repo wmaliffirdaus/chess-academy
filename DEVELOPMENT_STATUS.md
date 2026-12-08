@@ -5,19 +5,29 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 ## Phase checklist
 | Phase | Scope | Status |
 |---|---|---|
-| 1 Foundation | architecture, design system, navigation, dashboard, storage | DONE (Home, Learn shell, nav; Practice/Play/Profile pages arrive with their phases) |
-| 2 Chess core | board, chess.js validation, special moves, tests | DONE (board, free play, PGN/FEN, 18 rules tests incl. perft) |
-| 3 Curriculum | 12 modules | IN PROGRESS: module 1 of 12 written |
-| 4 Training | puzzles, openings, endgames, prediction, calculation | TODO |
-| 5 Advanced | Stockfish play, analysis, progress, assessments | TODO (quiz/assessment engine already built) |
-| 6 Mobile | PWA + offline | TODO (plugin configured, icons generated) |
-| 7 Release | QA, build, GitHub, deploy | TODO |
+| 1 Foundation | architecture, design system, navigation, dashboard, storage | DONE |
+| 2 Chess core | board with tap-to-move, chess.js validation, special moves, PGN/FEN, rules + perft tests | DONE |
+| 3 Curriculum | 12 modules, 70 lessons, 104 exercises, 278 quiz questions | DONE |
+| 4 Training | 59 puzzles, 10 openings (5 White / 5 Black), 9 endgames, 10 calculation, 10 prediction exercises | DONE |
+| 5 Advanced | Stockfish 19 play (5 levels), labelled fallback engine, analysis, history, PGN import/export, profile, achievements | DONE |
+| 6 Mobile | PWA manifest, service worker, offline, Android 360/412 px checks | DONE (verified in Chromium; not tested on a physical device) |
+| 7 Release | QA, README, CI/CD workflow, repo | DONE except live deployment (see below) |
 
-## Testing results
-- `npm test`: rules + content verification (every FEN valid, every SAN line replays legally, mate answers complete).
+## Test results (last run)
+- `npm test`: 181 passed (rules, perft, all curriculum/puzzle/opening/endgame data, position legality).
+- `npm run verify:engine`: 162 passed (Stockfish agrees with every authored solution).
+- `npm run test:e2e`: 23 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
+- `npm run build`: passes (typecheck + PWA build, 59 precache entries ~2.7 MB).
 
-## Known bugs / limitations
-- none recorded yet
+## Defects found and fixed in the final verification
+- Four authored positions were illegal (the side not to move was already in check): puzzles `p-m1-002`, `p-m1-003` and two queen-and-bishop mate exercises in modules 5 and 7. Replaced, and a `position legality` test now guards all content.
+- Two exercises where Stockfish preferred an equally winning alternative were corrected (module 9 square rule, module 10 Lucena).
 
-## Next tasks
-- Modules 2–12, puzzle library, openings, endgames, prediction trainer, computer opponent, analysis.
+## Deployment status
+- Branch `ccr-4d24bb1d-gq8prf` is pushed. Nothing has been merged to `main`, no pull request opened, and GitHub Pages has NOT been enabled, so there is no verified live URL yet. The workflow runs once the work is on `main` and Pages source is set to GitHub Actions.
+
+## Known limitations
+- No perpetual-check/stalemate-trick endgame exercise; triangulation is text-only.
+- Progress is browser-local; Supabase sync is optional and not implemented.
+- Not tested on physical Android hardware or iOS Safari.
+- Stockfish is GPL-3.0: a repository licence has not been chosen (see `THIRD_PARTY_NOTICES.md`).

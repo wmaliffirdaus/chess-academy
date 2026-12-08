@@ -4,6 +4,9 @@ import { modules } from '../src/curriculum';
 import { resolveFen } from '../src/chess/positions';
 import { forcedMateFirstMoves, isValidFen, replay, sameMove, sideToMove } from '../src/chess/rules';
 import type { Block, Question } from '../src/data/types';
+import { endgames } from '../src/data/endgames';
+import { calculation } from '../src/data/calculation';
+import { predictions } from '../src/data/prediction';
 
 function fenOf(spec: { fen?: string; moves?: string[]; from?: string }, where: string): string {
   try {
@@ -127,4 +130,22 @@ describe('puzzle library', () => {
       }
     });
   }
+});
+
+// chess.js accepts positions where the side NOT to move is in check (impossible in a real game, and Stockfish rejects them).
+describe('position legality', () => {
+  const notToMoveInCheck = (fen: string) => {
+    const p = fen.split(' ');
+    p[1] = p[1] === 'w' ? 'b' : 'w';
+    p[3] = '-';
+    return new Chess(p.join(' ')).inCheck();
+  };
+  it('no authored position leaves the side that just moved in check', () => {
+    const bad: string[] = [];
+    const check = (id: string, spec: Parameters<typeof resolveFen>[0]) => { try { if (notToMoveInCheck(resolveFen(spec))) bad.push(id); } catch { /* unresolvable specs are covered elsewhere */ } };
+    for (const m of modules) for (const l of m.lessons) for (const b of l.blocks) if ('fen' in b || 'moves' in b) check(('id' in b && b.id) || l.id, b as never);
+    for (const m of modules) for (const q of [...m.assessment, ...m.lessons.flatMap((l) => l.check)] as Array<{ id: string; position?: never }>) if (q.position) check(q.id, q.position);
+    for (const x of [...puzzles, ...endgames, ...calculation, ...predictions]) check(x.id, x as never);
+    expect(bad).toEqual([]);
+  });
 });

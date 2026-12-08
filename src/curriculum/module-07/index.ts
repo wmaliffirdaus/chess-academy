@@ -96,11 +96,11 @@ export const module07: Module = {
       blocks: [
         text('Mate is a pattern game', ['After you have studied the patterns (Module 5), look for the **motif** whenever the enemy king is short of flight squares. Typical triggers: the king’s own pieces block it, a rook can reach the back rank, a queen can reach a square next to the king supported by another piece.'], ['**Initiative** means making threats that the opponent has to answer. Keep making them: each forcing move prevents him from organising a defence.', 'When you cannot find a decisive blow, improve a piece with a threat attached.']),
         exercise('m07-l5-x1', { fen: 'k7/8/8/8/8/8/7R/6RK w - - 0 1' }, 'Two rooks and a king against a lone king. Make the first move of a mate in two by confining the king.', ['Rg7', 'Rh7', 'Rb1', 'Rb2'], 'Put one rook on the seventh rank (or b-file) to cut off the king.', 'A rook on the 7th rank takes the king’s escape squares away. After the king moves, the second rook delivers mate on the back rank. This is the “ladder mate”.', { noEngine: true }),
-        exercise('m07-l5-x2', { fen: '6k1/8/5B2/8/8/8/6Q1/6K1 w - - 0 1' }, 'Mate in one: your bishop supports a queen move.', ['Qg7#'], 'The queen must land next to the king and be protected by the bishop.', '`Qg7#`: the queen is protected by the bishop, covers every flight square, and the king cannot capture her.'),
+        exercise('m07-l5-x2', { fen: '6k1/8/5B1Q/8/8/8/8/6K1 w - - 0 1' }, 'Mate in one: your bishop supports a queen move.', ['Qg7#'], 'The queen must land next to the king and be protected by the bishop.', '`Qg7#`: the queen is protected by the bishop, covers every flight square, and the king cannot capture her.'),
       ],
       check: [
         mc('m07-l5-q1', 'What is the initiative?', ['The ability to make threats the opponent must answer', 'The right to move first', 'A pawn lever', 'A draw offer'], 0, 'Keeping the initiative prevents the opponent from organising a defence.'),
-        best('m07-l5-q2', 'Find the checkmate.', { fen: '6k1/8/5B2/8/8/8/6Q1/6K1 w - - 0 1' }, ['Qg7#'], 'The bishop supports the queen, so the king cannot take her.'),
+        best('m07-l5-q2', 'Find the checkmate.', { fen: '6k1/8/5B1Q/8/8/8/8/6K1 w - - 0 1' }, ['Qg7#'], 'The bishop supports the queen, so the king cannot take her.'),
       ],
     },
   ],
@@ -112,7 +112,7 @@ export const module07: Module = {
     best('m07-a5', 'Find the queen sacrifice leading to mate in two (Immortal Game).', { moves: IMMORTAL.slice(0, -3) }, ['Qf6+'], 'Qf6+ Nxf6 Be7# is a deflection followed by mate.'),
     mc('m07-a6', 'Why must you calculate before a sacrifice?', ['The opponent may have a way to decline or defend', 'It is a rule', 'To save time', 'To trade queens'], 0, 'Unsound sacrifices lose material.'),
     mc('m07-a7', 'Which is the best target for an attack?', ['A king stuck in the centre with undeveloped pieces', 'A castled king with all pieces at home', 'A rook', 'A pawn on a2'], 0, 'The uncastled king with undeveloped pieces is the best target.'),
-    best('m07-a8', 'Queen and bishop battery: find mate in one.', { fen: '6k1/8/5B2/8/8/8/6Q1/6K1 w - - 0 1' }, ['Qg7#'], 'The bishop protects the queen on g7.'),
+    best('m07-a8', 'Queen and bishop battery: find mate in one.', { fen: '6k1/8/5B1Q/8/8/8/8/6K1 w - - 0 1' }, ['Qg7#'], 'The bishop protects the queen on g7.'),
     tf('m07-a9', 'You should attack with just two pieces if the other pieces are already developed.', false, 'Two attackers are rarely enough: bring more pieces first.'),
     mc('m07-a10', 'To keep the initiative you should…', ['Keep making threats', 'Retreat', 'Offer a draw', 'Play quietly'], 0, 'Forcing moves keep the opponent busy.'),
   ],
