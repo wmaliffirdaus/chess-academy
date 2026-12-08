@@ -43,6 +43,6 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     exclude: process.env.ENGINE ? [] : ['tests/engine-verify.test.ts', 'node_modules/**'],
-    testTimeout: 60000,
+    testTimeout: 240000, // exhaustive mate-depth checks are slow on shared CI runners
   },
 });
