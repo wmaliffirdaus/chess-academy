@@ -73,3 +73,29 @@ button.chip { min-height: 38px; padding: .2rem .85rem; cursor: pointer; font-siz
 .feedback-bad { background: var(--color-danger-soft); border: 1px solid #e4c3c3; color: #6b3030; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 }
+
+/* ---- Game review layout -------------------------------------------------------------------------------------------
+   The board "stage" (board, navigation, verdict) is pinned while the explanation, graph and move list scroll beneath it.
+   - phones and portrait tablets: single column, stage pinned under the app header / at the top;
+   - wide screens, and short landscape phones: board on the left (pinned), panels on the right. */
+.review-grid { display: grid; gap: 1rem; }
+.review-card-head { display: none; } /* the pinned verdict line already shows move, quality and evaluation */
+.review-stage {
+  position: sticky; top: 3.1rem; z-index: 10; margin: 0 -1rem; padding: .25rem 1rem .5rem;
+  background: var(--color-mist); box-shadow: 0 6px 8px -6px rgba(48, 59, 67, .25);
+}
+.review-board { width: min(100%, max(18rem, calc(100dvh - 21rem))); margin: 0 auto; }
+@media (min-width: 768px) {
+  .review-stage { top: 1rem; margin: 0 -2rem; padding: .25rem 2rem .5rem; }
+  .review-board { width: min(100%, calc(100dvh - 11rem)); }
+}
+@media (min-width: 1024px), (min-width: 768px) and (max-height: 520px) {
+  .review-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; }
+  .review-stage { margin: 0; padding: 0; background: transparent; box-shadow: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 520px) {
+  .review-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
+  .review-board { width: min(100%, calc(100dvh - 8.25rem)); }
+}
+/* Short landscape: the explanation panel beside the board already shows the verdict, and the pinned stage must stay shorter than the viewport. */
+@media (min-width: 768px) and (max-height: 520px) { .review-verdict { display: none; } .review-card-head { display: flex; } }

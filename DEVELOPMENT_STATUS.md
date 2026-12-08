@@ -16,8 +16,15 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 ## Test results (last run)
 - `npm test`: 181 passed (rules, perft, all curriculum/puzzle/opening/endgame data, position legality).
 - `npm run verify:engine`: 162 passed. Covers puzzles, endgames, calculation, prediction and engine-checkable lesson exercises at depth 13. Module 1 (rules/notation) and exercises flagged `noEngine` are excluded.
-- `npm run test:e2e`: 24 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
+- `npm run test:e2e`: 58 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
 - `npm run build`: passes (typecheck + PWA build, 59 precache entries ~2.7 MB).
+
+## Post-release fixes (Show solution and game analysis)
+- **Show solution (root causes):** (1) a pending 450 ms opponent-reply timer was never cancelled, so it moved the board after the solution was shown or after "Try again"; (2) reveal played only the first move of a mate-in-2/3, and nothing at all mid-line; (3) the reset effect depended on the `line` array's identity, so lessons and opening exercises (which pass a fresh array every render) wiped the revealed solution immediately; (4) the solver re-searched the mating tree on the main thread (13-54 s freeze on mate-in-3). Now: stale timers are cancelled, the full solution plays as a step-through player (back / play / next) from the current position, the reset keys on the line's content, and the stored verified line is used while the player is on it.
+- **Opening trainer (same bug class):** "Show the move" during the opponent's 600 ms pause let a stale timer play the student's own move. The pause now cancels itself on any position change and the button is disabled while the opponent is thinking.
+- **Game analysis:** the board is pinned (sticky) with navigation and a one-line verdict, so it stays fully visible while the explanation, graph and move list scroll; explanation lives in a separate panel below (or beside) the board; played move and engine-preferred move are highlighted on the board; new evaluation graph (smooth scale, move axis, mistake/blunder/swing markers, tap/drag/keyboard scrubbing) synced with board and move list; move list marks and keyboard shortcuts.
+- **App shell (found during testing):** between 768 and 1023 px every page overflowed sideways by the 224 px side-rail width. Fixed; a regression test covers all routes at 768, 800x360, 1023, 1024 and 1280 px.
+- Tests added: `e2e/solution.spec.ts` (all 59 puzzles reveal correctly, races, mid-line, retry, lessons, endgames, alternatives) and `e2e/analysis.spec.ts` (four full games stepped ply by ply, list/graph/critical/keyboard selection, no-overlap checks, six screen sizes).
 
 ## Defects found and fixed in the final verification
 - Four authored positions were illegal (the side not to move was already in check): puzzles `p-m1-002`, `p-m1-003` and two queen-and-bishop mate exercises in modules 5 and 7. Replaced, and a `position legality` test now guards all content.
@@ -29,5 +36,6 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 ## Known limitations
 - No perpetual-check/stalemate-trick endgame exercise; triangulation is text-only.
 - Progress is browser-local; Supabase sync is optional and not implemented.
-- Not tested on physical Android hardware or iOS Safari.
+- Not tested on physical Android hardware or iOS Safari. Landscape phones (800x360) get a smaller board (about 28 px squares) because the pinned board must fit the screen height.
+- Solving a mate puzzle with an alternative (non-stored) mating move still uses an on-device search, which can take a few seconds on mate-in-3.
 - Stockfish is GPL-3.0: a repository licence has not been chosen (see `THIRD_PARTY_NOTICES.md`).

@@ -34,7 +34,7 @@ export default function App() {
           <LogoMark size={30} /> <span className="font-bold">Chess Academy</span>
         </header>
         <Navigation />
-        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 md:ml-56 md:max-w-none md:px-8 md:pb-10 lg:mx-auto lg:pl-72 lg:pr-8">
+        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 md:ml-56 md:w-auto md:max-w-none md:px-8 md:pb-10 lg:mx-auto lg:w-full lg:pl-72 lg:pr-8">
           <div className="mx-auto max-w-4xl">
             <Suspense fallback={<p className="muted p-6 text-center">Loading…</p>}>
               <Routes>
