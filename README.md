@@ -12,7 +12,7 @@ A mobile-first, installable chess learning app: a 12-module curriculum, tactics 
 | **Profile** | Stats, streak, six achievements, settings (engine on/off), backup/restore, reset. |
 | **PWA** | Installable, offline after the first visit (the engine is precached). |
 
-All puzzle, exercise, opening and endgame content is checked by tests: every FEN is legal, every move line replays, mate puzzles are verified for mate depth, and (with `npm run verify:engine`) Stockfish confirms the intended solutions.
+All puzzle, exercise, opening and endgame content is checked by tests: every FEN is legal, every move line replays and mate puzzles are verified for mate depth. `npm run verify:engine` additionally asks Stockfish (depth 13) to confirm the intended first move of every puzzle, endgame, calculation and prediction item and of every engine-checkable lesson exercise. Pure rules and notation exercises (module 1) and a few exercises where several moves win are excluded from that engine check.
 
 ## Quick start
 

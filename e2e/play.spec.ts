@@ -21,7 +21,8 @@ test('computer opponent uses Stockfish, replies, and allows take-back', async ({
   await expect(page.getByTestId('game-status')).toContainText('Your move', { timeout: 20000 });
   await expect(page.locator('button.san', { hasText: /^e4/ }).first()).toBeVisible();
   await page.getByTestId('takeback').click();
-  await expect(page.locator('[data-square="e4"] img, [data-square="e4"] svg')).toHaveCount(0);
+  await expect(page.locator('[data-square="e4"] [data-piece]')).toHaveCount(0);
+  await expect(page.locator('[data-square="e2"] [data-piece]')).toHaveCount(1);
 });
 
 test('computer opponent falls back to the labelled basic engine when Stockfish is switched off', async ({ page }) => {
@@ -47,7 +48,7 @@ test('import PGN, review it and run the analysis with explanations', async ({ pa
   await expect(page.getByTestId('move-review')).toContainText('blunder');
   await expect(page.getByTestId('move-review')).toContainText('Qxf7#');
   await go(page, '/profile');
-  await expect(page.getByTestId('achievements')).toContainText('Chess Analyst');
+  await expect(page.getByTestId('achievements').locator('li', { hasText: 'Chess Analyst' })).toContainText('Earned');
 });
 
 test('invalid PGN gives a helpful message', async ({ page }) => {

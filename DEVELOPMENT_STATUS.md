@@ -15,16 +15,16 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 
 ## Test results (last run)
 - `npm test`: 181 passed (rules, perft, all curriculum/puzzle/opening/endgame data, position legality).
-- `npm run verify:engine`: 162 passed (Stockfish agrees with every authored solution).
-- `npm run test:e2e`: 23 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
+- `npm run verify:engine`: 162 passed. Covers puzzles, endgames, calculation, prediction and engine-checkable lesson exercises at depth 13. Module 1 (rules/notation) and exercises flagged `noEngine` are excluded.
+- `npm run test:e2e`: 24 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
 - `npm run build`: passes (typecheck + PWA build, 59 precache entries ~2.7 MB).
 
 ## Defects found and fixed in the final verification
 - Four authored positions were illegal (the side not to move was already in check): puzzles `p-m1-002`, `p-m1-003` and two queen-and-bishop mate exercises in modules 5 and 7. Replaced, and a `position legality` test now guards all content.
-- Two exercises where Stockfish preferred an equally winning alternative were corrected (module 9 square rule, module 10 Lucena).
+- Module 10 Lucena exercise: Stockfish preferred `Rd1+` (also winning), so it is now the first accepted answer. Module 9 square-rule exercise: both `a5` and `Ka2` win and the engine prefers the king move at depth 13, so that exercise is excluded from the engine check (`noEngine`) rather than changed.
 
 ## Deployment status
-- Branch `ccr-4d24bb1d-gq8prf` is pushed. Nothing has been merged to `main`, no pull request opened, and GitHub Pages has NOT been enabled, so there is no verified live URL yet. The workflow runs once the work is on `main` and Pages source is set to GitHub Actions.
+- Branch `ccr-4d24bb1d-gq8prf` is pushed and is currently the repository's only branch (and default). There is no `main` yet, so the workflow (which triggers on `main` and manually) has never run. The repository is private, so Pages needs a paid plan or a public repo. Nothing has been merged, no pull request opened, and GitHub Pages has NOT been enabled, so there is no verified live URL yet. The workflow runs once the work is on `main` and Pages source is set to GitHub Actions.
 
 ## Known limitations
 - No perpetual-check/stalemate-trick endgame exercise; triangulation is text-only.
