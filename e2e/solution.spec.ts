@@ -124,3 +124,63 @@ test('an alternative winning first move is accepted and its own solution is reve
   await expect(page.getByTestId('solution-step')).toHaveText('1/1', { timeout: 5000 });
   expect(new Chess((await boardFen(page))!).isCheckmate()).toBe(true);
 });
+
+// ---- Opening trainer and calculation trainer share the same class of timing hazards as the puzzle solver ----
+import { openings } from '../src/data/openings';
+import { calculation } from '../src/data/calculation';
+import { replay } from '../src/chess/rules';
+
+const lineFen = (o: (typeof openings)[number], plies: number) => { const r = replay(o.line.slice(0, plies).map((m) => m.san)); return r.fens[r.fens.length - 1]; };
+const firstOf = (page: Page) => page.getByTestId('chessboard').first().getAttribute('data-fen');
+
+test('opening trainer: "Show the move" is unavailable during the opponent pause, so no move is skipped', async ({ page }) => {
+  const o = openings.find((x) => x.side === 'white')!;
+  await go(page, `/practice/openings/${o.id}`);
+  await page.getByRole('tab', { name: 'Train the line' }).click();
+  const [from, to] = [o.line[0].san === 'e4' ? 'e2' : '', o.line[0].san === 'e4' ? 'e4' : ''];
+  test.skip(!from, 'first move of this repertoire is not e4');
+  await move(page, from, to);
+  await expect(page.getByRole('button', { name: 'Show the move' })).toBeDisabled(); // opponent is thinking
+  await page.waitForTimeout(1500);
+  expect(await firstOf(page)).toBe(lineFen(o, 2)); // exactly the opponent's reply, nothing skipped
+  await expect(page.getByRole('button', { name: 'Show the move' })).toBeEnabled();
+});
+
+test('opening trainer: revealing on your turn plays the move once, then the opponent replies once', async ({ page }) => {
+  const o = openings.find((x) => x.side === 'white')!;
+  await go(page, `/practice/openings/${o.id}`);
+  await page.getByRole('tab', { name: 'Train the line' }).click();
+  await page.getByRole('button', { name: 'Show the move' }).click();
+  expect(await firstOf(page)).toBe(lineFen(o, 1));
+  await page.waitForTimeout(1500);
+  expect(await firstOf(page)).toBe(lineFen(o, 2));
+  await page.waitForTimeout(1000);
+  expect(await firstOf(page), 'board must not keep moving').toBe(lineFen(o, 2));
+});
+
+test('opening trainer: Restart during the opponent pause leaves a clean position (Black repertoire)', async ({ page }) => {
+  const o = openings.find((x) => x.side === 'black')!;
+  await go(page, `/practice/openings/${o.id}`);
+  await page.getByRole('tab', { name: 'Train the line' }).click();
+  await page.getByRole('button', { name: 'Restart' }).click();      // White's first move is pending
+  await page.waitForTimeout(1500);
+  expect(await firstOf(page)).toBe(lineFen(o, 1));                  // exactly one opponent move
+  await page.getByRole('button', { name: 'Show the move' }).click(); // reveal our reply
+  await page.getByRole('button', { name: 'Restart' }).click();
+  await page.waitForTimeout(1800);
+  expect(await firstOf(page)).toBe(lineFen(o, 1));
+});
+
+test('calculation trainer: the revealed line steps to the correct final position', async ({ page }) => {
+  const c = calculation[0];
+  await go(page, '/practice/calculation');
+  await expect(page.getByTestId('trainer-title')).toContainText(c.title);
+  const startFen = await firstOf(page);
+  expect(startFen).toBe(resolveFen(c));
+  const n = await revealAndStepToEnd(page);
+  expect(n).toBe(c.line.length);
+  const r = replay(c.line, resolveFen(c));
+  expect(await firstOf(page)).toBe(r.fens[r.fens.length - 1]);
+  await page.waitForTimeout(1200);
+  expect(await firstOf(page)).toBe(r.fens[r.fens.length - 1]);
+});

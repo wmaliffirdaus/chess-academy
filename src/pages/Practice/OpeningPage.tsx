@@ -49,18 +49,19 @@ function Train({ o }: { o: Opening }) {
   const [done, setDone] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
   const reported = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const total = o.line.length;
 
-  const reset = () => { if (timer.current) clearTimeout(timer.current); setPly(0); setMistakes(0); setFeedback(null); setDone(false); setGaveUp(false); reported.current = false; };
+  const reset = () => { setPly(0); setMistakes(0); setFeedback(null); setDone(false); setGaveUp(false); reported.current = false; };
   useEffect(reset, [o.id]);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  // Opponent's turn: play its stored move after a short pause.
+  // Opponent's turn: play its stored move after a short pause. The cleanup cancels the pause whenever the position changes
+  // (restart, another opening), so a stale timer can never advance the line a second time.
+  const studentsTurn = ply % 2 === mine;
   useEffect(() => {
-    if (done || ply >= total) return;
-    if (ply % 2 !== mine) { timer.current = setTimeout(() => setPly((p) => p + 1), 600); }
-  }, [ply, mine, done, total]);
+    if (done || ply >= total || studentsTurn) return;
+    const t = setTimeout(() => setPly((p) => p + 1), 600);
+    return () => clearTimeout(t);
+  }, [ply, studentsTurn, done, total]);
 
   useEffect(() => {
     if (ply >= total && !done) {
@@ -82,7 +83,7 @@ function Train({ o }: { o: Opening }) {
     setFeedback({ ok: false, text: o.whyNot?.[key] ?? `${m.san} is playable, but it is not the repertoire move here. The main move is stronger for this reason: ${o.line[ply].note}` });
     return false;
   };
-  const reveal = () => { if (!expected) return; setGaveUp(true); setMistakes((x) => x + 1); setFeedback({ ok: false, text: `The repertoire move is ${expected}. ${o.line[ply].note}` }); setPly(ply + 1); };
+  const reveal = () => { if (!expected || !studentsTurn || done) return; setGaveUp(true); setMistakes((x) => x + 1); setFeedback({ ok: false, text: `The repertoire move is ${expected}. ${o.line[ply].note}` }); setPly(ply + 1); };
 
   const shown = o.line.slice(0, ply).map((m) => m.san);
   const lastM = ply > 0 ? rep.moves[ply - 1] : null;
@@ -103,7 +104,7 @@ function Train({ o }: { o: Opening }) {
         )}
         <MoveHistory sans={shown} ply={shown.length} onSelect={() => {}} />
         <div className="flex gap-2">
-          {!done && <button className="btn btn-ghost btn-sm" onClick={reveal}><Eye size={16} aria-hidden="true" /> Show the move</button>}
+          {!done && <button className="btn btn-ghost btn-sm" onClick={reveal} disabled={!studentsTurn}><Eye size={16} aria-hidden="true" /> Show the move</button>}
           <button className="btn btn-ghost btn-sm" onClick={reset}><RotateCcw size={16} aria-hidden="true" /> Restart</button>
         </div>
       </div>
