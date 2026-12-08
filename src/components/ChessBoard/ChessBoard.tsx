@@ -19,6 +19,8 @@ export interface ChessBoardProps {
   /** Squares highlighted as selected by the host (e.g. the prediction trainer's multi-select). */
   marked?: string[];
   lastMove?: [string, string] | null;
+  /** Overrides the gold last-move tint, e.g. to colour a move by its quality in game review. */
+  lastMoveColor?: string;
   /** Click on any square (called in addition to normal move handling). */
   onSquareTap?: (square: string) => void;
   /** Overrides default move handling entirely for square selection exercises. */
@@ -33,7 +35,7 @@ const DARK = '#7d95a5';
 const GOLD_ARROW = 'rgba(185,154,98,0.9)';
 
 export function ChessBoard({
-  fen, orientation = 'white', canMove = 'none', onMove, arrows = [], highlights = [], marked = [], lastMove,
+  fen, orientation = 'white', canMove = 'none', onMove, arrows = [], highlights = [], marked = [], lastMove, lastMoveColor,
   onSquareTap, selectOnly = false, maxWidth = 560, label, className,
 }: ChessBoardProps) {
   const settings = useProgress().settings;
@@ -70,7 +72,7 @@ export function ChessBoard({
   const squareStyles = useMemo(() => {
     const s: Record<string, React.CSSProperties> = {};
     const tint = (sq: string, css: React.CSSProperties) => { s[sq] = { ...(s[sq] ?? {}), ...css }; };
-    if (settings.highlightMoves && lastMove) lastMove.forEach((sq) => tint(sq, { backgroundColor: 'rgba(185,154,98,0.45)' }));
+    if (settings.highlightMoves && lastMove) lastMove.forEach((sq) => tint(sq, { backgroundColor: lastMoveColor ?? 'rgba(185,154,98,0.45)' }));
     highlights.forEach((sq) => tint(sq, { backgroundColor: 'rgba(86,132,111,0.55)' }));
     marked.forEach((sq) => tint(sq, { backgroundColor: 'rgba(185,154,98,0.75)', boxShadow: 'inset 0 0 0 3px #303b43' }));
     if (checkSq) tint(checkSq, { background: 'radial-gradient(circle, rgba(185,104,104,0.95) 0%, rgba(185,104,104,0.55) 55%, transparent 75%)' });
@@ -83,7 +85,7 @@ export function ChessBoard({
       );
     }
     return s;
-  }, [settings.highlightMoves, lastMove, highlights, marked, checkSq, selected, mayMove, targets]);
+  }, [settings.highlightMoves, lastMove, lastMoveColor, highlights, marked, checkSq, selected, mayMove, targets]);
 
   const onSquareClick: ChessboardOptions['onSquareClick'] = ({ square, piece }) => {
     onSquareTap?.(square);

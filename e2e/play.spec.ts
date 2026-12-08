@@ -45,7 +45,7 @@ test('import PGN, review it and run the analysis with explanations', async ({ pa
   await expect(page.getByTestId('analysis-summary')).toBeVisible({ timeout: 60000 });
   await expect(page.getByTestId('eval-graph')).toBeVisible();
   await page.getByRole('button', { name: /Move 3/ }).click();
-  await expect(page.getByTestId('move-review')).toContainText('blunder');
+  await expect(page.getByTestId('move-review')).toContainText('Blunder');
   await expect(page.getByTestId('move-review')).toContainText('Qxf7#');
   await go(page, '/profile');
   await expect(page.getByTestId('achievements').locator('li', { hasText: 'Chess Analyst' })).toContainText('Earned');
