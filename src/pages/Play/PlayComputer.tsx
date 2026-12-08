@@ -8,12 +8,13 @@ import { MoveHistory } from '../../components/MoveHistory/MoveHistory';
 import { useChessGame } from '../../hooks/useChessGame';
 import { LEVELS, getEngine, uciToSan, type EngineHandle, type Level } from '../../chess/engine';
 import { buildPgn } from '../../chess/pgn';
-import { actions } from '../../services/storage';
+import { actions, useProgress } from '../../services/storage';
 
 type Choice = 'white' | 'black' | 'random';
 
 export default function PlayComputer() {
   const g = useChessGame();
+  const useStockfish = useProgress().settings.engineEnabled;
   const nav = useNavigate();
   const [level, setLevel] = useState<Level>(LEVELS[1]);
   const [choice, setChoice] = useState<Choice>('white');
@@ -31,7 +32,7 @@ export default function PlayComputer() {
   const over = g.outcome.over || resigned !== null;
   const result = resigned ? (resigned === 'w' ? '0-1' : '1-0') : g.outcome.over ? (g.outcome.winner === 'w' ? '1-0' : g.outcome.winner === 'b' ? '0-1' : '1/2-1/2') : '*';
 
-  useEffect(() => { if (started && !handle) { void getEngine().then(setHandle); } }, [started, handle]);
+  useEffect(() => { if (started && !handle) { void getEngine(useStockfish ? undefined : 'basic').then(setHandle); } }, [started, handle]);
 
   // Computer's turn.
   useEffect(() => {

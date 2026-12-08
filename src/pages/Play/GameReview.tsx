@@ -45,7 +45,7 @@ export default function GameReview() {
   const run = async () => {
     setError(null); cancel.current = { cancelled: false }; setProgress({ done: 0, total: total + 1 });
     try {
-      const h = handle ?? await getEngine(); setHandle(h);
+      const h = handle ?? await getEngine(p.settings.engineEnabled ? undefined : 'basic'); setHandle(h);
       const res = await analyseGame(parsed.startFen, parsed.sans, h.engine, { movetime: 160, depth: 10, signal: cancel.current, onProgress: (done, t) => setProgress({ done, total: t }) });
       if (res) { cache.set(game.id, res); setAnalysis(res); actions.markAnalysed(game.id); }
     } catch (e) { setError(e instanceof Error ? e.message : 'Analysis failed'); }

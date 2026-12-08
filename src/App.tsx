@@ -9,6 +9,7 @@ const ModulePage = lazy(() => import('./pages/Learn/ModulePage'));
 const LessonPage = lazy(() => import('./pages/Lesson/LessonPage'));
 const AssessmentPage = lazy(() => import('./pages/Lesson/AssessmentPage'));
 const FreePlay = lazy(() => import('./pages/Play/FreePlay'));
+const Profile = lazy(() => import('./pages/Profile/Profile'));
 const Play = lazy(() => import('./pages/Play/Play'));
 const PlayComputer = lazy(() => import('./pages/Play/PlayComputer'));
 const GameReview = lazy(() => import('./pages/Play/GameReview'));
@@ -49,6 +50,7 @@ export default function App() {
                 <Route path="/practice/endgames" element={<Endgames />} />
                 <Route path="/practice/calculation" element={<Calculation />} />
                 <Route path="/practice/prediction" element={<Prediction />} />
+                <Route path="/profile" element={<Profile />} />
                 <Route path="/play" element={<Play />} />
                 <Route path="/play/computer" element={<PlayComputer />} />
                 <Route path="/play/free" element={<FreePlay />} />
