@@ -1,0 +1,43 @@
+import { lazy, Suspense } from 'react';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { Navigation } from './components/Navigation/Navigation';
+import { LogoMark } from './components/Logo/Logo';
+import Home from './pages/Home/Home';
+import Learn from './pages/Learn/Learn';
+
+const ModulePage = lazy(() => import('./pages/Learn/ModulePage'));
+const LessonPage = lazy(() => import('./pages/Lesson/LessonPage'));
+const AssessmentPage = lazy(() => import('./pages/Lesson/AssessmentPage'));
+const FreePlay = lazy(() => import('./pages/Play/FreePlay'));
+
+function NotFound() {
+  return <div className="card p-6 text-center"><h1 className="text-xl font-bold">Page not found</h1><p className="muted mt-1">Use the navigation to get back on track.</p></div>;
+}
+
+export default function App() {
+  return (
+    <HashRouter>
+      <div className="min-h-screen">
+        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-surface/95 px-4 py-2.5 backdrop-blur md:hidden">
+          <LogoMark size={30} /> <span className="font-bold">Chess Academy</span>
+        </header>
+        <Navigation />
+        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 md:ml-56 md:max-w-none md:px-8 md:pb-10 lg:mx-auto lg:pl-72 lg:pr-8">
+          <div className="mx-auto max-w-4xl">
+            <Suspense fallback={<p className="muted p-6 text-center">Loading…</p>}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/learn" element={<Learn />} />
+                <Route path="/learn/:moduleId" element={<ModulePage />} />
+                <Route path="/learn/:moduleId/assessment" element={<AssessmentPage />} />
+                <Route path="/learn/:moduleId/:lessonId" element={<LessonPage />} />
+                <Route path="/play/free" element={<FreePlay />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </div>
+        </main>
+      </div>
+    </HashRouter>
+  );
+}

@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { Chess } from 'chess.js';
+import { modules } from '../src/curriculum';
+import { resolveFen } from '../src/chess/positions';
+import { forcedMateFirstMoves, isValidFen, replay, sameMove, sideToMove } from '../src/chess/rules';
+import type { Block, Question } from '../src/data/types';
+
+function fenOf(spec: { fen?: string; moves?: string[]; from?: string }, where: string): string {
+  try {
+    const f = resolveFen(spec);
+    expect(isValidFen(f), `${where}: invalid FEN ${f}`).toBe(true);
+    return f;
+  } catch (e) { throw new Error(`${where}: ${(e as Error).message}`); }
+}
+
+function checkQuestion(q: Question, where: string) {
+  expect(q.explanation.length, `${where} needs an explanation`).toBeGreaterThan(20);
+  if (q.fen || q.moves) fenOf(q, where);
+  if (q.type === 'best-move') {
+    expect(q.bestMoves?.length, where).toBeGreaterThan(0);
+    const fen = fenOf(q, where);
+    for (const m of q.bestMoves!) expect(() => new Chess(fen).move(m), `${where}: ${m} illegal`).not.toThrow();
+    // Mating answers must list every mating move.
+    if (q.bestMoves!.every((m) => m.endsWith('#'))) {
+      const all = forcedMateFirstMoves(fen, 1);
+      for (const m of all) expect(q.bestMoves!.some((b) => sameMove(b, m)), `${where}: missing mating alternative ${m}`).toBe(true);
+    }
+  } else {
+    const n = q.type === 'true-false' ? 2 : q.options?.length ?? 0;
+    expect(n, `${where}: needs options`).toBeGreaterThanOrEqual(2);
+    expect(q.answer, where).toBeGreaterThanOrEqual(0);
+    expect(q.answer!, where).toBeLessThan(n);
+  }
+}
+
+function checkBlock(b: Block, where: string) {
+  if (b.type === 'text') {
+    expect((b.paragraphs?.length ?? 0) + (b.bullets?.length ?? 0), `${where}: empty text`).toBeGreaterThan(0);
+  } else if (b.type === 'position') {
+    fenOf(b, where);
+    for (const [a, c] of b.arrows ?? []) { expect(a).toMatch(/^[a-h][1-8]$/); expect(c).toMatch(/^[a-h][1-8]$/); }
+  } else if (b.type === 'demo') {
+    const start = b.start ? fenOf(b.start, where) : undefined;
+    expect(() => replay(b.moves.map((m) => m.san), start), where).not.toThrow();
+    for (const m of b.moves) expect(m.note.length, `${where}: note for ${m.san}`).toBeGreaterThan(10);
+  } else if (b.type === 'exercise') {
+    const fen = fenOf(b, where);
+    expect(b.solutions.length).toBeGreaterThan(0);
+    for (const s of b.solutions) expect(() => new Chess(fen).move(s), `${where}: ${s} illegal`).not.toThrow();
+    if (b.solutions.every((s) => s.endsWith('#'))) {
+      for (const m of forcedMateFirstMoves(fen, 1)) expect(b.solutions.some((s) => sameMove(s, m)), `${where}: missing mating alternative ${m}`).toBe(true);
+    }
+    expect(['w', 'b']).toContain(sideToMove(fen));
+  }
+}
+
+describe('curriculum content', () => {
+  it('has modules numbered consecutively with unique ids', () => {
+    modules.forEach((m, i) => expect(m.number).toBe(i + 1));
+    const ids = modules.flatMap((m) => [m.id, ...m.lessons.map((l) => l.id)]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  for (const m of modules) {
+    describe(`${m.id} ${m.title}`, () => {
+      it('has objectives, lessons and an assessment', () => {
+        expect(m.objectives.length).toBeGreaterThanOrEqual(3);
+        expect(m.lessons.length).toBeGreaterThanOrEqual(4);
+        expect(m.assessment.length).toBeGreaterThanOrEqual(8);
+      });
+      for (const l of m.lessons) {
+        it(`lesson ${l.id} is real, legal and has an exercise`, () => {
+          expect(l.blocks.length).toBeGreaterThanOrEqual(3);
+          expect(l.blocks.some((b) => b.type === 'exercise' || b.type === 'demo' || b.type === 'position'), `${l.id} lacks a board example`).toBe(true);
+          expect(l.blocks.some((b) => b.type === 'exercise') || (l.check?.length ?? 0) > 0, `${l.id} needs an exercise or check`).toBe(true);
+          l.blocks.forEach((b, i) => checkBlock(b, `${l.id}#${i}`));
+          l.check?.forEach((q) => checkQuestion(q, q.id));
+        });
+      }
+      it('assessment questions are valid', () => m.assessment.forEach((q) => checkQuestion(q, q.id)));
+    });
+  }
+});

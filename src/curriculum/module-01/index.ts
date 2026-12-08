@@ -1,0 +1,265 @@
+import type { Module } from '../../data/types';
+
+const KINGS = '4k3/8/8/8/8/8/8/4K3 w - - 0 1';
+
+export const module01: Module = {
+  id: 'module-01',
+  number: 1,
+  title: 'Chess Fundamentals',
+  level: 'beginner',
+  summary: 'The board, the six pieces, check and checkmate, special moves and the language of chess notation.',
+  objectives: [
+    'Name every square and set up the board correctly',
+    'Move all six pieces and capture with them',
+    'Recognise check, checkmate and stalemate',
+    'Castle, capture en passant and promote a pawn',
+    'Read and write algebraic notation',
+  ],
+  passMark: 0.7,
+  lessons: [
+    {
+      id: 'm01-l1',
+      title: 'The chessboard',
+      summary: 'Files, ranks, squares and how the pieces are set up.',
+      minutes: 6,
+      objectives: ['Name any square on the board', 'Tell files, ranks and diagonals apart', 'Set up the starting position'],
+      blocks: [
+        { type: 'text', heading: 'A grid of 64 squares', paragraphs: [
+          'Chess is played on an 8×8 board of 64 squares, alternately light and dark. Before the game, turn the board so that each player has a **light square in the right-hand corner** (“light on the right”).',
+          'Vertical columns are called **files** and are labelled **a** to **h** from White’s left to right. Horizontal rows are called **ranks** and are numbered **1** to **8** from White’s side. Every square has a unique name: its file letter followed by its rank number, such as `e4` or `h8`.',
+        ] },
+        { type: 'position', title: 'The starting position', caption: 'White’s pieces start on ranks 1 and 2, Black’s on ranks 7 and 8. Rooks stand in the corners, then knights, then bishops. The queen goes on her own colour (the white queen on the light square d1, the black queen on the dark square d8) and the kings take the remaining squares on the e-file.', highlights: ['d1', 'd8'] },
+        { type: 'text', heading: 'Lines on the board', bullets: [
+          'A **file** runs up and down (the e-file is e1 to e8).',
+          'A **rank** runs sideways (the 4th rank is a4 to h4).',
+          'A **diagonal** runs corner to corner at an angle. The longest, a1 to h8, is called the **long diagonal**.',
+        ], callout: 'The four central squares, d4, e4, d5 and e5, are the most important on the board. You will learn why in Module 2.' },
+        { type: 'position', title: 'The long diagonal', fen: KINGS, caption: 'The highlighted squares a1 and h8 are the ends of the long diagonal. Light and dark squares alternate along every rank and file.', highlights: ['a1', 'h8', 'e4', 'd5'] },
+        { type: 'exercise', id: 'm01-l1-x1', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', prompt: 'Squares have names. Move the rook up the a-file to the far corner, **a8**.', solutions: ['Ra8+'], hint: 'The rook moves in straight lines. The a-file runs from a1 to a8.', explanation: 'The rook travelled along the a-file from a1 to a8. The move is written `Ra8+`: R for rook, a8 for the destination square, and + because the rook now attacks the black king along the 8th rank.' },
+      ],
+      check: [
+        { id: 'm01-l1-q1', type: 'multiple-choice', prompt: 'On which square does the white queen start the game?', options: ['e1', 'd1', 'd8', 'c1'], answer: 1, explanation: 'The white queen starts on d1, a light square. The queen always starts on her own colour. The white king is on e1.' },
+        { id: 'm01-l1-q2', type: 'multiple-choice', prompt: 'Which of these describes the square **h1**?', options: ['A dark square', 'A light square', 'It depends who is White', 'It is not on the board'], answer: 1, explanation: 'h1 is the corner square on White’s right-hand side, and the board is always set up “light on the right”. a1 is dark.', misconception: 'Players often flip the board by mistake. If your a1 corner is light, the board is the wrong way round.' },
+        { id: 'm01-l1-q3', type: 'true-false', prompt: 'A rank is a vertical column of squares.', answer: 1, explanation: 'False. Ranks are horizontal rows (numbered 1 to 8). Vertical columns are files (a to h).' },
+      ],
+    },
+    {
+      id: 'm01-l2',
+      title: 'Rook, bishop and queen',
+      summary: 'The three pieces that move any distance in a straight line.',
+      minutes: 8,
+      objectives: ['Move a rook along files and ranks', 'Move a bishop along diagonals', 'Combine both movements as a queen'],
+      blocks: [
+        { type: 'text', heading: 'The long-range pieces', paragraphs: [
+          'Three pieces, the rook, bishop and queen, move **any number of empty squares in a straight line**. None of them can jump over another piece. To capture, a piece moves onto the square of an enemy piece and removes it. A piece can never land on a square held by a friendly piece.',
+        ] },
+        { type: 'position', title: 'The rook', fen: '4k3/8/8/8/3R4/8/8/4K3 w - - 0 1', caption: 'The rook (worth about 5 pawns) moves along files and ranks. From d4 it controls the whole d-file and the whole 4th rank.', arrows: [['d4', 'd8'], ['d4', 'd1'], ['d4', 'a4'], ['d4', 'h4']] },
+        { type: 'position', title: 'The bishop', fen: '4k3/8/8/8/3B4/8/8/4K3 w - - 0 1', caption: 'The bishop (about 3 pawns) moves diagonally. It stays on the same colour of square for the whole game, so each side has a “light-squared” and a “dark-squared” bishop.', arrows: [['d4', 'a7'], ['d4', 'h8'], ['d4', 'a1'], ['d4', 'g1']] },
+        { type: 'position', title: 'The queen', fen: '4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1', caption: 'The queen (about 9 pawns) combines the rook and the bishop. She is the most powerful piece, which also means she should not be exposed to attack early on.', arrows: [['d4', 'd8'], ['d4', 'd1'], ['d4', 'a4'], ['d4', 'h4'], ['d4', 'a7'], ['d4', 'h8'], ['d4', 'a1'], ['d4', 'g1']] },
+        { type: 'exercise', id: 'm01-l2-x1', fen: '4k3/8/8/6p1/8/8/8/2B1K3 w - - 0 1', prompt: 'Capture the black pawn with your bishop.', solutions: ['Bxg5'], hint: 'Follow the diagonal that starts at c1 and runs toward the h-file.', explanation: 'The bishop slid along the diagonal c1–d2–e3–f4–g5. The “x” in `Bxg5` means a capture. Every square between the bishop and its target was empty, which is what allows the move.' },
+        { type: 'exercise', id: 'm01-l2-x2', fen: '4k3/8/8/3n4/8/8/8/3QK3 w - - 0 1', prompt: 'Use the queen to capture the knight.', solutions: ['Qxd5'], hint: 'The queen moves like a rook here: straight up the d-file.', explanation: 'The queen moves up the open d-file (d2, d3 and d4 are empty) and captures the knight on d5. Notice the knight was not defended, so the queen is safe after capturing.' },
+      ],
+      check: [
+        { id: 'm01-l2-q1', type: 'multiple-choice', prompt: 'A bishop starts the game on a light square. Which squares can it ever reach?', options: ['Any square', 'Only light squares', 'Only dark squares', 'Only squares on its own rank'], answer: 1, explanation: 'Bishops move diagonally, and a diagonal step always lands on a square of the same colour. A light-squared bishop can never reach a dark square.' },
+        { id: 'm01-l2-q2', type: 'true-false', prompt: 'A rook can jump over its own pawn to reach the other side.', answer: 1, explanation: 'False. Only the knight can jump. The rook, bishop and queen are blocked by any piece in their path.' },
+        { id: 'm01-l2-q3', type: 'multiple-choice', prompt: 'Which piece combines the movement of the rook and the bishop?', options: ['King', 'Knight', 'Queen', 'Pawn'], answer: 2, explanation: 'The queen moves along files, ranks and diagonals, which makes her the strongest piece.' },
+      ],
+    },
+    {
+      id: 'm01-l3',
+      title: 'Knight, king and pawn',
+      summary: 'The jumping knight, the slow king and the pawn’s special ways of moving and capturing.',
+      minutes: 9,
+      objectives: ['Move the knight in its L-shape', 'Understand how the king moves and why it cannot step into check', 'Move and capture with pawns'],
+      blocks: [
+        { type: 'position', title: 'The knight', fen: '4k3/8/8/8/3N4/8/8/4K3 w - - 0 1', caption: 'The knight moves in an “L”: two squares in one direction and one square at right angles. It is the only piece that **jumps** over others. From d4 it can reach eight squares.', arrows: [['d4', 'b3'], ['d4', 'b5'], ['d4', 'c2'], ['d4', 'c6'], ['d4', 'e2'], ['d4', 'e6'], ['d4', 'f3'], ['d4', 'f5']] },
+        { type: 'text', heading: 'The king', paragraphs: [
+          'The king moves **one square in any direction**. He is the most important piece: if he is trapped, you lose. Because of that, the king may **never move onto a square attacked by an enemy piece**, and two kings can never stand next to each other.',
+        ] },
+        { type: 'position', title: 'The king’s squares', fen: '8/8/8/8/3K4/8/8/7k w - - 0 1', caption: 'The king on d4 may step to any of the eight neighbouring squares, as long as the destination is not attacked by an enemy piece. A king normally cannot be captured; instead the rules forbid ever leaving it in check.', arrows: [['d4', 'c3'], ['d4', 'd3'], ['d4', 'e3'], ['d4', 'c4'], ['d4', 'e4'], ['d4', 'c5'], ['d4', 'd5'], ['d4', 'e5']] },
+        { type: 'text', heading: 'The pawn', paragraphs: [
+          'Pawns are the soldiers of chess and move differently from every other piece. A pawn moves **forward one square**, but from its starting square it may move **two squares** in one go. It **captures diagonally forward**, one square. Pawns can never move backwards, and a pawn directly facing another pawn is blocked.',
+          'The pawn is worth one point of material, but pawns decide endgames and shape the whole structure of a position (Module 6).',
+        ] },
+        { type: 'demo', title: 'Pawn moves and captures', intro: 'Watch how the pawns move forward but capture diagonally.', moves: [
+          { san: 'e4', note: 'A pawn’s first move can be two squares. White’s e-pawn jumps from e2 to e4 and takes space in the centre.' },
+          { san: 'd5', note: 'Black replies with the d-pawn, also two squares. Now the pawns on e4 and d5 attack each other diagonally.' },
+          { san: 'exd5', note: 'Pawns capture diagonally. The e4 pawn takes the d5 pawn and lands on d5. Note the notation: the file it came from (e), x for capture, the destination (d5).' },
+          { san: 'Qxd5', note: 'Black’s queen recaptures on d5. The queen is now out early and White can gain time by attacking her.' },
+          { san: 'Nc3', note: 'The knight jumps from b1 over the pawn to c3, developing a piece and attacking the black queen.' },
+          { san: 'Qa5', note: 'The queen retreats along the diagonal d5–a5. This is the Scandinavian Defence, which you will meet again in Module 4.' },
+        ] },
+        { type: 'exercise', id: 'm01-l3-x1', fen: '4k3/8/8/4p3/8/3N4/8/4K3 w - - 0 1', prompt: 'Capture the pawn with the knight.', solutions: ['Nxe5'], hint: 'From d3 count one file to the right and two ranks up.', explanation: 'The knight moves one square sideways and two forward, landing on e5. Knights do not care what is in between: they simply jump.' },
+        { type: 'exercise', id: 'm01-l3-x2', fen: '4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', prompt: 'Capture the black pawn with your pawn.', solutions: ['exd5'], hint: 'Pawns capture diagonally forward, not straight ahead.', explanation: 'The e4 pawn captures diagonally onto d5. Written `exd5`: the pawn from the e-file takes on d5.' },
+      ],
+      check: [
+        { id: 'm01-l3-q1', type: 'multiple-choice', prompt: 'How many squares can a knight in the middle of an empty board move to?', options: ['4', '6', '8', '12'], answer: 2, explanation: 'A central knight has eight possible L-shaped destinations.' },
+        { id: 'm01-l3-q2', type: 'true-false', prompt: 'A pawn captures by moving straight forward onto an enemy piece.', answer: 1, explanation: 'False. Pawns move straight but capture diagonally. A pawn directly in front of another pawn simply blocks it.' },
+        { id: 'm01-l3-q3', type: 'multiple-choice', prompt: 'Which of these can a king NOT do?', options: ['Capture an undefended enemy piece next to it', 'Move one square sideways', 'Move to a square attacked by an enemy piece', 'Castle'], answer: 2, explanation: 'A king may never move into check. Squares attacked by an enemy piece are off limits.' },
+      ],
+    },
+    {
+      id: 'm01-l4',
+      title: 'Check and checkmate',
+      summary: 'How games are won: attacking the king so that it cannot escape.',
+      minutes: 9,
+      objectives: ['Recognise when a king is in check', 'List the three ways to get out of check', 'Deliver and recognise checkmate'],
+      blocks: [
+        { type: 'text', heading: 'The goal of the game', paragraphs: [
+          'You do not capture the king. Instead the game is won by **checkmate**. A king is in **check** when an enemy piece attacks it. A player in check must get out of check immediately, in one of three ways:',
+        ], bullets: [
+          '**Move** the king to a safe square.',
+          '**Capture** the piece giving check.',
+          '**Block** the check by placing a piece between the attacker and the king (impossible against a knight, which jumps, or against a pawn).',
+        ], callout: 'If none of the three is possible, it is **checkmate**: the game ends and the player who delivered it wins.' },
+        { type: 'position', title: 'A king in check', fen: '4k3/8/8/8/8/8/8/4RK2 b - - 0 1', caption: 'Black is in check from the rook on e1, which attacks along the open e-file. Black may not leave the king on the e-file. The king can step to d8, f8, d7 or f7, which the rook does not attack (it cannot reach squares off the e-file and rank 1).', arrows: [['e8', 'd8'], ['e8', 'f8'], ['e8', 'd7'], ['e8', 'f7']] },
+        { type: 'demo', title: 'The fastest checkmate: Fool’s Mate', intro: 'Only two moves by each side. Black wins, because White weakens the king’s diagonal at once.', moves: [
+          { san: 'f3', note: 'A bad move: it blocks the knight’s best square and, worse, opens the e1–h4 diagonal toward the white king.' },
+          { san: 'e5', note: 'Black takes the centre and also frees the queen’s diagonal.' },
+          { san: 'g4', note: 'A second weakening move. The king’s shelter has collapsed.' },
+          { san: 'Qh4#', note: 'Checkmate! The queen attacks the king along the diagonal h4–e1. The king has no safe square (f2 is covered by the queen), no piece can capture the queen, and no piece can block on g3. The # symbol means checkmate.' },
+        ] },
+        { type: 'demo', title: 'Scholar’s Mate', intro: 'A typical beginner trap targeting the weak f7 square. Know it so you can both avoid it and use it.', moves: [
+          { san: 'e4', note: 'White opens with the centre pawn, freeing the queen and the king’s bishop.' },
+          { san: 'e5', note: 'Black copies the central claim.' },
+          { san: 'Bc4', note: 'The bishop aims at f7, the square only the king defends.' },
+          { san: 'Nc6', note: 'Black develops a knight but does not notice the threat.' },
+          { san: 'Qh5', note: 'The queen also eyes f7. Two attackers, one defender.' },
+          { san: 'Nf6', note: 'A natural looking move that attacks the queen but ignores the danger.' },
+          { san: 'Qxf7#', note: 'Checkmate. The queen takes f7, protected by the bishop, so the king cannot capture it, and every flight square is covered or blocked. Black could have defended with 3...g6 (attacking the queen) or 3...Qe7, keeping f7 protected.' },
+        ] },
+        { type: 'exercise', id: 'm01-l4-x1', fen: '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', prompt: 'Deliver checkmate in one move. Black’s king is hemmed in by its own pawns.', solutions: ['Ra8#'], hint: 'Which rank does the black king stand on? Can the rook reach it?', explanation: 'This is a **back-rank mate**. The rook checks along the 8th rank, the king cannot step to f8 or h8 (still attacked by the rook), and g7, f7 and h7 are occupied by his own pawns. Nothing can capture or block, so it is checkmate. Always give your king an escape square (luft) so you do not get mated like this.' },
+      ],
+      check: [
+        { id: 'm01-l4-q1', type: 'multiple-choice', prompt: 'Which is NOT a legal way to answer a check?', options: ['Move the king away', 'Capture the checking piece', 'Block the line of attack', 'Ignore the check and move another piece elsewhere'], answer: 3, explanation: 'You must resolve a check on your very next move. Making a move that leaves the king in check is illegal.' },
+        { id: 'm01-l4-q2', type: 'true-false', prompt: 'You can block a check from a knight by placing a piece between the knight and the king.', answer: 1, explanation: 'False. A knight jumps, so there is no line to block. You must capture the knight or move the king.' },
+        { id: 'm01-l4-q3', type: 'best-move', prompt: 'White to move. Find the checkmate.', fen: '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', bestMoves: ['Ra8#'], explanation: 'Ra8 is a back-rank checkmate: the king’s own pawns block his escape.' },
+      ],
+    },
+    {
+      id: 'm01-l5',
+      title: 'Stalemate and drawn games',
+      summary: 'Why not every game has a winner, and how to avoid a stalemate blunder.',
+      minutes: 7,
+      objectives: ['Define stalemate', 'List the ways a game can be drawn', 'Avoid stalemating a king when you are winning'],
+      blocks: [
+        { type: 'text', heading: 'Draws', paragraphs: [
+          'A draw counts as half a point for each player. A game can be drawn by:',
+        ], bullets: [
+          '**Stalemate**: the player to move is not in check but has no legal move.',
+          '**Insufficient material**: neither side can possibly checkmate (for instance king versus king, or king and one minor piece versus king).',
+          '**Threefold repetition**: the same position arises three times.',
+          '**The fifty-move rule**: fifty moves by each side without a capture or a pawn move.',
+          '**Agreement**: both players agree to a draw.',
+        ] },
+        { type: 'position', title: 'Stalemate', fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1', caption: 'Black to move. The king on h8 is **not** in check, but g8, g7 and h7 are all attacked by the queen and king. Black has no legal move, so the game is drawn, even though White has a queen more.', highlights: ['g8', 'g7', 'h7'] },
+        { type: 'text', heading: 'The stalemate trap', paragraphs: [
+          'When you are winning with a big material advantage, always check that your opponent still has a legal move before you make your move. Stalemating an opponent whom you should have mated turns a win into a draw. Conversely, **a player who is losing can sometimes save the game by stalemating**, a defensive resource you will meet in Module 10.',
+        ] },
+        { type: 'exercise', id: 'm01-l5-x1', fen: '7k/8/6K1/8/8/8/8/5Q2 w - - 0 1', prompt: 'White is winning. Find the checkmate, and take care not to stalemate Black.', solutions: ['Qf8#'], hint: 'Mate along the 8th rank. The white king already covers g7 and h7.', wrong: { Qf7: '**Stalemate!** After Qf7 the black king has no legal moves but is not in check, so the game is drawn. Always check whether your opponent can still move.' }, explanation: 'Qf8 is checkmate: the queen attacks h8 along the 8th rank, g8 is covered by the queen, and g7 and h7 are covered by the white king. A queen move to f7 would have been a stalemate.' },
+      ],
+      check: [
+        { id: 'm01-l5-q1', type: 'multiple-choice', prompt: 'What is the result of a stalemate?', options: ['A win for the player who stalemated', 'A win for the stalemated player', 'A draw', 'The game continues'], answer: 2, explanation: 'Stalemate is a draw, which surprises many beginners.' },
+        { id: 'm01-l5-q2', type: 'multiple-choice', prompt: 'King and bishop against king: what is the result with best play?', options: ['White wins', 'Draw: not enough material to mate', 'Black wins', 'It depends on the colour of the bishop'], answer: 1, explanation: 'A lone king plus one minor piece cannot force checkmate, so the game is drawn by insufficient material.' },
+        { id: 'm01-l5-q3', type: 'true-false', prompt: 'In a stalemate the player to move must be in check.', answer: 1, explanation: 'False. In stalemate the player is NOT in check; they simply have no legal moves. With check and no legal moves, it is checkmate.' },
+      ],
+    },
+    {
+      id: 'm01-l6',
+      title: 'Castling, en passant and promotion',
+      summary: 'The three special moves, with the exact rules for each.',
+      minutes: 10,
+      objectives: ['Castle correctly and know when it is not allowed', 'Capture en passant', 'Promote a pawn'],
+      blocks: [
+        { type: 'text', heading: 'Castling', paragraphs: [
+          'Castling is the only move in which two pieces move at once. The king moves **two squares** toward a rook, and that rook jumps to the square the king crossed. It protects the king and activates the rook in one move.',
+        ], bullets: [
+          'Neither the king nor that rook may have moved before.',
+          'All squares between them must be empty.',
+          'The king may not be in check, may not pass over an attacked square, and may not land on an attacked square.',
+          'Kingside castling is written `O-O`; queenside is `O-O-O`.',
+        ] },
+        { type: 'position', title: 'Both ways to castle', fen: 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', caption: 'White can castle kingside (king to g1, rook to f1) or queenside (king to c1, rook to d1). Black can do the same.', arrows: [['e1', 'g1'], ['e1', 'c1'], ['e8', 'g8'], ['e8', 'c8']] },
+        { type: 'demo', title: 'Castling in the Italian Game', intro: 'White castles after developing the king’s bishop and knight.', moves: [
+          { san: 'e4', note: 'Open the diagonals for the queen and king’s bishop.' },
+          { san: 'e5', note: 'Black does the same.' },
+          { san: 'Nf3', note: 'Develop the knight, attack e5 and clear f1 for castling.' },
+          { san: 'Nc6', note: 'Black defends e5 and develops.' },
+          { san: 'Bc4', note: 'The bishop leaves f1 and now the squares between the king and the h1 rook are empty.' },
+          { san: 'Bc5', note: 'Black mirrors White’s development.' },
+          { san: 'O-O', note: 'Castling kingside! The king hops to g1 and the rook to f1: the king is safe behind the pawns and the rook is ready for action.' },
+        ] },
+        { type: 'text', heading: 'En passant', paragraphs: [
+          'If a pawn advances **two squares from its starting position** and lands directly beside an enemy pawn, that enemy pawn may capture it **as if it had moved only one square**, but only on the very next move. The capturing pawn moves diagonally to the square the other pawn skipped. The name is French for “in passing”.',
+        ] },
+        { type: 'demo', title: 'En passant in action', intro: 'Watch the d-pawn jump past the e5 pawn, and see it captured.', moves: [
+          { san: 'e4', note: 'White starts with the king’s pawn.' },
+          { san: 'a6', note: 'A quiet waiting move by Black.' },
+          { san: 'e5', note: 'The white pawn advances to the 5th rank.' },
+          { san: 'd5', note: 'Black’s d-pawn moves two squares and lands right beside the e5 pawn, passing over d6.' },
+          { san: 'exd6', note: 'En passant! White’s e5 pawn captures the d5 pawn as if it had stopped on d6, and lands on d6. The pawn on d5 is removed even though it was not on d6. This right exists only for one move.' },
+        ] },
+        { type: 'text', heading: 'Promotion', paragraphs: [
+          'When a pawn reaches the far side of the board it **must** be exchanged for a queen, rook, bishop or knight of the same colour. Players almost always choose a queen (called “queening”), so a pawn that is about to promote is extremely powerful. Choosing a different piece is called **underpromotion**. It is occasionally essential, for instance to avoid stalemate or to deliver a knight check.',
+          'It is written `a8=Q`: the pawn reaches a8 and becomes a queen.',
+        ] },
+        { type: 'exercise', id: 'm01-l6-x1', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'], prompt: 'Castle kingside to bring your king to safety.', solutions: ['O-O'], hint: 'Notation for kingside castling is two letter O’s with a hyphen. Click the king, then the square two files to its right.', explanation: 'The king moves two squares to g1 and the rook jumps to f1. All the squares between the king and rook were empty, and the king did not pass through an attacked square.' },
+        { type: 'exercise', id: 'm01-l6-x2', moves: ['e4', 'a6', 'e5', 'd5'], prompt: 'Black has just played d7–d5, passing your pawn. Capture it en passant.', solutions: ['exd6'], hint: 'Your pawn captures diagonally, to the square the black pawn skipped.', explanation: 'The e5 pawn captures to d6, removing the black pawn on d5. If you do not take at once, the chance disappears.' },
+        { type: 'exercise', id: 'm01-l6-x3', fen: '8/P6k/8/8/8/8/8/K7 w - - 0 1', prompt: 'Promote your pawn to a queen.', solutions: ['a8=Q'], hint: 'Advance the pawn to the last rank and choose the queen from the pop-up.', explanation: 'A pawn on the 8th rank is exchanged for a new piece. The queen is the strongest choice here, giving White a decisive material advantage.' },
+      ],
+      check: [
+        { id: 'm01-l6-q1', type: 'multiple-choice', prompt: 'Which of these prevents you from castling?', options: ['Your king has already moved', 'You have a pawn on the 2nd rank', 'The opponent has castled', 'You have lost your queen'], answer: 0, explanation: 'Once the king (or the relevant rook) has moved, you lose the right to castle on that side, even if it returns to its original square.' },
+        { id: 'm01-l6-q2', type: 'true-false', prompt: 'You may capture en passant at any later time in the game.', answer: 1, explanation: 'False. En passant must be played immediately, on the move right after the enemy pawn’s double step.' },
+        { id: 'm01-l6-q3', type: 'multiple-choice', prompt: 'A pawn reaches the 8th rank. What happens?', options: ['It stays a pawn', 'It must become a queen, rook, bishop or knight', 'It can only become a queen', 'It is removed from the board'], answer: 1, explanation: 'The pawn must promote to a queen, rook, bishop or knight. The queen is usually best, but the others are possible.' },
+      ],
+    },
+    {
+      id: 'm01-l7',
+      title: 'Algebraic notation',
+      summary: 'Read and write moves the way chess books, websites and this app do.',
+      minutes: 8,
+      objectives: ['Write any move in algebraic notation', 'Understand symbols for captures, checks, mate and castling', 'Replay a game from its written moves'],
+      blocks: [
+        { type: 'text', heading: 'The language of chess', paragraphs: [
+          'Every move is written with the **piece letter** followed by the **destination square**. Pieces use their English initials: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight (N, because K is taken). Pawns have **no letter**: a pawn move is just the destination, like `e4`.',
+        ], bullets: [
+          '`x` means capture: `Bxc6`. A pawn capture begins with the pawn’s file: `exd5`.',
+          '`+` means check, `#` means checkmate.',
+          '`O-O` is kingside castling and `O-O-O` is queenside castling.',
+          '`=Q` is promotion: `e8=Q`.',
+          'If two identical pieces can reach the same square, add the file or rank of the one that moves: `Rad1` or `R1a3`.',
+        ], callout: 'Moves are numbered in pairs. “1. e4 e5” means White played e4 and then Black played e5. “1... e5” means a Black move.' },
+        { type: 'demo', title: 'Reading a real game: the Ruy Lopez', intro: 'Every symbol is explained as you go.', moves: [
+          { san: 'e4', note: '`e4`: a pawn to e4 (no letter means a pawn).' },
+          { san: 'e5', note: '`e5`: Black answers with the same pawn move.' },
+          { san: 'Nf3', note: '`Nf3`: the knight goes to f3.' },
+          { san: 'Nc6', note: '`Nc6`: Black’s knight defends the e5 pawn.' },
+          { san: 'Bb5', note: '`Bb5`: the bishop to b5. This is the Ruy Lopez, one of the oldest openings.' },
+          { san: 'a6', note: '`a6`: a pawn to a6 asks the bishop what it intends to do.' },
+          { san: 'Bxc6', note: '`Bxc6`: the bishop captures (x) on c6.' },
+          { san: 'dxc6', note: '`dxc6`: the d-pawn recaptures. Pawn captures start with the pawn’s file.' },
+          { san: 'O-O', note: '`O-O`: White castles kingside.' },
+        ] },
+        { type: 'exercise', id: 'm01-l7-x1', moves: ['e4', 'e5', 'Nf3', 'Nc6'], prompt: 'Play the move written **Bb5**.', solutions: ['Bb5'], hint: 'B means bishop. Which bishop can reach b5? Its path is the diagonal from f1.', explanation: '`Bb5` develops the king’s bishop and pins the knight on c6 against the king’s defender. The move is read directly: piece letter then square.' },
+        { type: 'exercise', id: 'm01-l7-x2', fen: '4k3/8/8/R7/8/8/8/R3K3 w - - 0 1', prompt: 'Both rooks can reach a3. Play the move written **R1a3**, with the rook from the first rank.', solutions: ['R1a3'], hint: 'The 1 tells you which rook moves: the one on rank 1 (the lower one).', wrong: { R5a3: 'That is `R5a3`, the other rook. The number after R tells you which rook moves: `R1a3` means the rook from rank 1.' }, explanation: 'When two identical pieces can reach the same square, the notation adds the starting rank (here) or file to avoid confusion.' },
+      ],
+      check: [
+        { id: 'm01-l7-q1', type: 'multiple-choice', prompt: 'What does **Qxd5+** mean?', options: ['The queen moves to d5', 'The queen captures on d5 and gives check', 'The queen captures on d5 and checkmates', 'The queen is captured on d5'], answer: 1, explanation: 'Q is the piece, x means a capture, d5 is the destination, and + means the move gives check (not checkmate).' },
+        { id: 'm01-l7-q2', type: 'multiple-choice', prompt: 'What does **O-O-O** mean?', options: ['Kingside castling', 'Queenside castling', 'Three consecutive checks', 'A draw offer'], answer: 1, explanation: 'O-O-O is queenside (long) castling. Kingside (short) castling is O-O.' },
+        { id: 'm01-l7-q3', type: 'multiple-choice', prompt: 'Why is the knight written with the letter N?', options: ['K is already used by the king', 'It stands for “night”', 'It is the ninth piece', 'It is chosen at random'], answer: 0, explanation: 'The king already uses K, so the knight is written N.' },
+      ],
+    },
+  ],
+  assessment: [
+    { id: 'm01-a1', type: 'multiple-choice', prompt: 'Which statement about the starting position is correct?', options: ['The white queen starts on a dark square', 'Each player has a light square at their right-hand corner', 'The kings face each other on the d-file', 'Black’s pieces start on ranks 1 and 2'], answer: 1, explanation: 'The board is always oriented with a light square at each player’s right-hand corner. The white queen starts on the light square d1 and the kings on the e-file.' },
+    { id: 'm01-a2', type: 'multiple-choice', prompt: 'Which piece can jump over other pieces?', options: ['Rook', 'Bishop', 'Knight', 'Queen'], answer: 2, explanation: 'Only the knight jumps. All the other pieces move along lines that must be clear.' },
+    { id: 'm01-a3', type: 'true-false', prompt: 'A pawn can move backwards when it is in danger.', answer: 1, explanation: 'False. Pawns only move forward, which is why every pawn move is a commitment.', misconception: 'Many beginners think a pawn can retreat like other pieces. It cannot.' },
+    { id: 'm01-a4', type: 'best-move', prompt: 'Find checkmate in one move.', fen: '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', bestMoves: ['Ra8#'], explanation: 'Ra8#: a back-rank mate. The king cannot move because his own pawns block f7, g7 and h7.' },
+    { id: 'm01-a5', type: 'multiple-choice', prompt: 'Which statement about stalemate is true?', options: ['The player who is stalemated loses', 'It is a draw', 'It is a win for the player who delivered it', 'It cannot happen with a queen on the board'], answer: 1, explanation: 'Stalemate is a draw. A player is not in check but has no legal moves.' },
+    { id: 'm01-a6', type: 'best-move', prompt: 'Black has just played …d5, passing your e5 pawn. Make the special capture.', moves: ['e4', 'a6', 'e5', 'd5'], bestMoves: ['exd6'], explanation: 'En passant: the e5 pawn captures to d6, and the d5 pawn is removed.' },
+    { id: 'm01-a7', type: 'multiple-choice', prompt: 'You may NOT castle if...', options: ['You have already moved your king', 'A pawn stands on your 2nd rank', 'The opponent has castled', 'Your queen has moved'], answer: 0, explanation: 'Castling needs an unmoved king and an unmoved rook, with empty squares between them and no attacked squares on the king’s path.' },
+    { id: 'm01-a8', type: 'multiple-choice', prompt: 'What does **exd5** mean?', options: ['A pawn from the e-file captures on d5', 'The knight on e goes to d5', 'A bishop captures on d5', 'A pawn moves two squares to d5'], answer: 0, explanation: 'No piece letter means a pawn; “e” shows which pawn (the e-pawn) and “x” means a capture.' },
+    { id: 'm01-a9', type: 'true-false', prompt: 'If you are in check and can capture the attacking piece, that is one legal way to answer the check.', answer: 0, explanation: 'True. You can move the king, capture the checking piece, or block (except against knights).' },
+    { id: 'm01-a10', type: 'multiple-choice', prompt: 'Which piece is worth about nine pawns?', options: ['Rook', 'Bishop', 'Queen', 'Knight'], answer: 2, explanation: 'The queen is worth about 9 points, rook 5, bishop and knight about 3 each, pawn 1.' },
+  ],
+};
