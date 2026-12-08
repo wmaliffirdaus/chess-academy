@@ -1,0 +1,185 @@
+import type { Module } from '../../data/types';
+
+export const module02: Module = {
+  id: 'module-02',
+  number: 2,
+  title: 'Chess Principles and Position Evaluation',
+  level: 'beginner',
+  summary: 'Material, the centre, piece activity, king safety and a simple checklist for judging any position.',
+  objectives: [
+    'Count material and decide when to trade',
+    'Explain why the centre and active pieces matter',
+    'Recognise good and bad bishops and open versus closed positions',
+    'Judge king safety and spot weak squares',
+    'Use a four-step checklist to evaluate a position',
+  ],
+  passMark: 0.7,
+  lessons: [
+    {
+      id: 'm02-l1',
+      title: 'Piece values and material',
+      summary: 'Counting what each side has, and how to use an advantage.',
+      minutes: 8,
+      objectives: ['Recall the standard piece values', 'Judge whether an exchange is good or bad', 'Trade pieces when ahead'],
+      blocks: [
+        { type: 'text', heading: 'What are the pieces worth?', paragraphs: [
+          'Chess players use a point system as a rule of thumb: **pawn 1, knight 3, bishop 3, rook 5, queen 9**. The king cannot be captured, so it has no value. These are guides, not laws: a rook is worth more than a bishop, but a bishop that checkmates is worth more than anything.',
+        ], bullets: [
+          'Two minor pieces (bishop or knight) ≈ a rook and a pawn.',
+          'A bishop pair (two bishops) is often worth a little more than 6 in open positions.',
+          'Giving up a rook (5) for a minor piece (3) is called **losing the exchange**; the player who gets the rook has won the exchange.',
+        ] },
+        { type: 'text', heading: 'Using a material advantage', paragraphs: [
+          'When you are ahead in material, **trade pieces, not pawns**. Every exchange makes your extra material count for more, because the opponent has fewer pieces with which to attack you. When you are behind, avoid trades and keep tension on the board.',
+          'Before every capture, ask: “What do I win, what do I lose?” An attacker of lower value capturing a defended higher-value piece is a good deal (pawn takes knight). A queen capturing a defended pawn is a blunder.',
+        ] },
+        { type: 'position', title: 'Counting material', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', caption: 'This is the Two Knights Defence after 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6. Each side has 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen: material is equal. The fight is about development, not material.' },
+        { type: 'exercise', id: 'm02-l1-x1', fen: '4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1', prompt: 'Black’s queen is undefended. Win it with a piece worth much less.', solutions: ['Nxd5'], hint: 'Which of your pieces attacks the queen? Knights attack in an L-shape.', explanation: 'A knight (3) captures an undefended queen (9): you win six points of material. Always check whether the opponent’s pieces are protected before capturing.' },
+        { type: 'exercise', id: 'm02-l1-x2', noEngine: true, fen: '6k1/5ppp/8/3r4/8/2B5/4PPPP/6K1 w - - 0 1', prompt: 'You are a bishop up. Gain time by attacking the rook with a pawn.', solutions: ['e4'], hint: 'Pawns attack diagonally forward. Which pawn move attacks d5?', explanation: '`e4` attacks the rook with a pawn, the least valuable piece. The rook must move, and White keeps the extra bishop while gaining a tempo. A cheaper piece attacking a more valuable one is the simplest way to gain time.' },
+        ],
+      check: [
+        { id: 'm02-l1-q1', type: 'multiple-choice', prompt: 'Roughly how many pawns is a rook worth?', options: ['3', '5', '7', '9'], answer: 1, explanation: 'Rook = 5. The standard scale is pawn 1, knight 3, bishop 3, rook 5, queen 9.' },
+        { id: 'm02-l1-q2', type: 'multiple-choice', prompt: 'You are a rook ahead. What is generally the best plan?', options: ['Trade pieces', 'Trade only pawns', 'Avoid all trades', 'Push your king forward immediately'], answer: 0, explanation: 'When ahead, trade pieces: your extra material becomes proportionally more important, and the opponent has fewer attacking chances.', misconception: 'Players often avoid trades when ahead because they fear “losing” material. Trades are a winner’s friend.' },
+        { id: 'm02-l1-q3', type: 'evaluate-position', prompt: 'White has two bishops and a pawn; Black has a rook. Who has more material by the usual scale?', options: ['White (7 vs 5)', 'Black (5 vs 3)', 'They are equal', 'It cannot be counted'], answer: 0, explanation: 'Two bishops (3+3) plus a pawn (1) = 7, against a rook = 5. Material is only part of the picture, but this counts as a clear edge.' },
+      ],
+    },
+    {
+      id: 'm02-l2',
+      title: 'Controlling the centre',
+      summary: 'Why d4, e4, d5 and e5 matter, and how pieces thrive near them.',
+      minutes: 8,
+      objectives: ['Explain why central squares are valuable', 'Occupy or control the centre with pawns and pieces', 'Compare an active piece with a passive one'],
+      blocks: [
+        { type: 'text', heading: 'Why the centre matters', paragraphs: [
+          'A knight on d4 attacks eight squares; a knight on a1 attacks only two. Pieces in the centre reach every part of the board quickly, so whoever controls the centre can switch the attack from one wing to the other faster than the opponent can defend.',
+          'You can control the centre by **occupying** it with pawns (e4, d4) or by **influencing** it from afar with pieces such as knights, bishops and queens. Both ways are valid.',
+        ] },
+        { type: 'position', title: 'Active versus passive', fen: '4k3/8/8/8/3N4/8/8/N3K3 w - - 0 1', caption: 'Two white knights. The one on d4 controls eight squares; the knight on a1 controls only b3 and c2. “A knight on the rim is dim.” Improving the worst-placed piece is a core idea of strategy.', arrows: [['d4', 'b3'], ['d4', 'b5'], ['d4', 'c2'], ['d4', 'c6'], ['d4', 'e2'], ['d4', 'e6'], ['d4', 'f3'], ['d4', 'f5'], ['a1', 'b3'], ['a1', 'c2']] },
+        { type: 'demo', title: 'Fighting for the centre: the Scotch Game', intro: 'White opens the centre by exchanging the d-pawn and puts a knight on a dominant central square.', moves: [
+          { san: 'e4', note: 'White claims a central square and opens lines for the queen and bishop.' },
+          { san: 'e5', note: 'Black claims the same share of the centre.' },
+          { san: 'Nf3', note: 'Develops a knight toward the centre and attacks e5.' },
+          { san: 'Nc6', note: 'Black defends e5 and also develops a knight toward the centre.' },
+          { san: 'd4', note: 'White challenges Black’s e5 pawn, trying to take over the centre completely.' },
+          { san: 'exd4', note: 'Black captures. If White recaptures with the knight, it will stand in the centre, a powerful square.' },
+          { san: 'Nxd4', note: 'The knight lands on d4, the dream outpost: central, active, and supported by the queen and pawn on e4.' },
+        ] },
+        { type: 'exercise', id: 'm02-l2-x1', moves: ['e4', 'e5'], prompt: 'Both sides have a pawn in the centre. Develop a knight toward the centre while attacking Black’s pawn.', solutions: ['Nf3'], hint: 'The g1 knight can jump to a square that attacks e5.', explanation: '`Nf3` develops a piece, attacks the e5 pawn and prepares to castle: three jobs in one move, which is the hallmark of a good opening move.' },
+      ],
+      check: [
+        { id: 'm02-l2-q1', type: 'multiple-choice', prompt: 'Which squares are the four central squares?', options: ['a1, h1, a8, h8', 'd4, e4, d5, e5', 'c3, f3, c6, f6', 'b2, g2, b7, g7'], answer: 1, explanation: 'The central squares are d4, e4, d5 and e5. Pieces here attack more squares than on the edge.' },
+        { id: 'm02-l2-q2', type: 'true-false', prompt: 'You must place a pawn on a central square to control the centre.', answer: 1, explanation: 'False. You can also control central squares with pieces from a distance (a “hypermodern” approach), as you will see in the Queen’s Indian and King’s Indian Defence.' },
+        { id: 'm02-l2-q3', type: 'multiple-choice', prompt: 'A knight moves from the rim to the centre. What has improved?', options: ['Its activity: it now controls more squares', 'Its value in points', 'Nothing', 'Its colour'], answer: 0, explanation: 'Piece activity means how many useful squares a piece controls. Centralising pieces makes the whole army more effective.' },
+      ],
+    },
+    {
+      id: 'm02-l3',
+      title: 'King safety',
+      summary: 'Why you castle early, and what happens to a king left in the centre.',
+      minutes: 9,
+      objectives: ['Explain why castling is usually a priority', 'Spot the dangers to a king in the centre', 'Keep the pawn shield in front of the king intact'],
+      blocks: [
+        { type: 'text', heading: 'The king is a target before it is a fighter', paragraphs: [
+          'In the opening and middlegame the king is a liability: if checkmated, you lose. The safest place is usually in the corner behind a wall of three pawns. **Castle early**, ideally within the first ten moves, and avoid moving the pawns in front of your castled king without a good reason.',
+          'A king stuck in the centre is especially at risk once files open. Players who delay castling often find that a single sacrifice rips open the position.',
+        ] },
+        { type: 'demo', title: 'A king left in the centre: Légal’s Mate', intro: 'A famous trap. White sacrifices the queen to exploit a king that never castled.', moves: [
+          { san: 'e4', note: 'The usual start.' },
+          { san: 'e5', note: 'Black copies.' },
+          { san: 'Nf3', note: 'White develops with an attack on e5.' },
+          { san: 'd6', note: 'A solid but passive defence of e5.' },
+          { san: 'Bc4', note: 'The bishop eyes f7, the weakest point near Black’s king.' },
+          { san: 'Bg4', note: 'Black pins the knight to the queen, but forgets about king safety.' },
+          { san: 'Nc3', note: 'White develops, preparing a surprising idea.' },
+          { san: 'g6', note: 'Black plays a careless move: the right idea was ...Nc6 or ...Be7 followed by castling.' },
+          { san: 'Nxe5', note: 'White deliberately gives up the queen! If Black takes it, Bxf7+ will follow.' },
+          { san: 'Bxd1', note: 'Black grabs the queen: a tempting but fatal greed.' },
+          { san: 'Bxf7+', note: 'Check! The king must move to e7.' },
+          { san: 'Ke7', note: 'The only legal move: the king is forced into the centre.' },
+          { san: 'Nd5#', note: 'Checkmate. Three minor pieces cover every escape square. Black’s king, stuck in the centre and without castling, had no shelter.' },
+        ] },
+        { type: 'text', heading: 'Safety checklist', bullets: [
+          'Castle before launching an attack.',
+          'Keep the f, g and h pawns (or a, b and c) in front of your king where they are.',
+          'Do not open the centre when your king is still in it.',
+          'Count attackers and defenders around the king before every committal move.',
+        ] },
+        { type: 'exercise', id: 'm02-l3-x1', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'd3', 'Be7'], prompt: 'You have developed your minor pieces. Put your king in safety.', solutions: ['O-O'], hint: 'Notation for kingside castling; the f1 and g1 squares are clear.', explanation: 'Castling kingside safeguards the king behind the f, g and h pawns and brings the rook toward the centre. It completes development and prepares the central fight.' },
+      ],
+      check: [
+        { id: 'm02-l3-q1', type: 'multiple-choice', prompt: 'Why is it risky to leave your king in the centre?', options: ['Because the centre files can be opened with tactics', 'Because kings must castle by move 5', 'Because the king is worth 4 points', 'Because it blocks the rooks'], answer: 0, explanation: 'Once lines open, a king in the centre is exposed to checks and combinations. Castling usually brings it to safety.' },
+        { id: 'm02-l3-q2', type: 'true-false', prompt: 'Moving the g-pawn after castling kingside is always safe.', answer: 1, explanation: 'False. Each pawn that leaves the shelter creates holes the attacker can use. Move shield pawns only with a concrete reason.' },
+        { id: 'm02-l3-q3', type: 'multiple-choice', prompt: 'In Légal’s Mate, what mistake did Black make?', options: ['Greedily took the queen and left the king exposed', 'Castled too early', 'Played ...e5', 'Moved the h-pawn'], answer: 0, explanation: 'Taking the queen with Bxd1 lost to Bxf7+ and Nd5#. Black had to consider king safety before capturing material.' },
+      ],
+    },
+    {
+      id: 'm02-l4',
+      title: 'Good and bad bishops, open and closed positions',
+      summary: 'Pawn colours, blocked lines and which pieces thrive where.',
+      minutes: 9,
+      objectives: ['Identify a good and a bad bishop', 'Recognise open, semi-open and closed positions', 'Choose the right piece for the structure'],
+      blocks: [
+        { type: 'text', heading: 'Good bishop, bad bishop', paragraphs: [
+          'A bishop stays on one colour of square, so its value depends on where your own pawns stand. If most of your pawns are on the **same colour** as your bishop, the bishop is blocked by its own pawns: a **bad bishop**. If your pawns are mostly on the opposite colour, the bishop has open diagonals: a **good bishop**.',
+        ] },
+        { type: 'position', title: 'A bad bishop', fen: '2b3k1/5p2/4p3/3p4/8/8/8/6K1 w - - 0 1', caption: 'Black’s pawns on d5, e6 and f7 all stand on light squares and the c8 bishop is light-squared. The bishop is shut in behind its own pawns and has no safe route to the kingside: it is “bad”. The usual cure is to exchange it or to reposition it outside the pawn chain.', highlights: ['d5', 'e6', 'f7', 'c8'] },
+        { type: 'text', heading: 'Open and closed positions', paragraphs: [
+          'In an **open position** many pawns have been exchanged and files and diagonals are wide open. Bishops and rooks flourish, and speed of development matters. In a **closed position** the centre is locked with pawns; manoeuvring is slower, knights are valuable because they can jump over the pawns, and plans revolve around pawn breaks.',
+        ], callout: 'Rule of thumb: bishops prefer open positions, knights prefer closed ones. This is a tendency and not a law, so always look at the concrete position.' },
+        { type: 'demo', title: 'A closed centre: the French Defence', intro: 'The pawn chain e5/d4 locks the centre. Watch how it limits Black’s light-squared bishop.', moves: [
+          { san: 'e4', note: 'White occupies the centre.' },
+          { san: 'e6', note: 'Black prepares ...d5 while placing a pawn on a light square.' },
+          { san: 'd4', note: 'White builds a broad pawn centre.' },
+          { san: 'd5', note: 'Black challenges the centre. The c8 bishop is now hemmed in behind the e6 and d5 pawns.' },
+          { san: 'e5', note: 'White closes the centre. The pawn chain d4–e5 shapes the whole game: White has more space, Black plays on the queenside and against d4.' },
+        ] },
+        { type: 'exercise', id: 'm02-l4-x1', noEngine: true, fen: '2b3k1/5p2/4p3/3p4/8/8/8/6K1 b - - 0 1', prompt: 'Black’s c8 bishop is boxed in by its own pawns. Move it to a diagonal outside the pawn chain.', solutions: ['Bb7', 'Ba6', 'Bd7'], hint: 'The bishop can only leave along the diagonals that are not blocked by the e6 pawn.', explanation: 'The bishop has three squares. `Ba6` is the most active here because it eyes the f1–a6 diagonal and invites a trade of Black’s “bad” bishop. Whichever square you chose, the lesson is the same: when a bishop is hemmed in by its own pawns, reroute it or trade it.' },
+        ],
+      check: [
+        { id: 'm02-l4-q1', type: 'multiple-choice', prompt: 'When is a bishop “bad”?', options: ['When it has been captured', 'When its own pawns stand on its colour and block it', 'When it is on the edge', 'When it is a dark-squared bishop'], answer: 1, explanation: 'A bad bishop is restricted by its own pawns on squares of its colour.' },
+        { id: 'm02-l4-q2', type: 'true-false', prompt: 'Knights generally become more valuable in closed positions.', answer: 0, explanation: 'True. Knights can jump over locked pawn chains while bishops are blocked.' },
+        { id: 'm02-l4-q3', type: 'multiple-choice', prompt: 'In an open position, which piece benefits most?', options: ['The bishop', 'The pawn', 'The king', 'The knight on a1'], answer: 0, explanation: 'Open diagonals let bishops cover large distances, so they are especially strong when many pawns have disappeared.' },
+      ],
+    },
+    {
+      id: 'm02-l5',
+      title: 'Evaluating a position',
+      summary: 'A four-step checklist: material, king safety, activity, structure.',
+      minutes: 9,
+      objectives: ['Apply the four-step evaluation checklist', 'Identify weak squares and outposts', 'Decide who stands better in a simple position'],
+      blocks: [
+        { type: 'text', heading: 'Four questions to ask', paragraphs: [
+          'Strong players do not guess: they check the same things in the same order. Use this checklist every time you need to decide on a plan:',
+        ], bullets: [
+          '**1. Material.** Count both sides. Is one side up a pawn, a piece, the exchange?',
+          '**2. King safety.** Whose king is safer? Is anyone about to be attacked?',
+          '**3. Piece activity and coordination.** Which pieces are well placed, which are passive, and which can be improved?',
+          '**4. Pawn structure and weak squares.** Are there isolated, doubled or backward pawns? Are there holes that an enemy knight can use?',
+        ], callout: 'The side that is better in more of these four areas is usually better overall. A lead in one area (like extra material) may outweigh the rest.' },
+        { type: 'text', heading: 'Weak squares and outposts', paragraphs: [
+          'A **weak square** is one that can no longer be defended by a pawn. If the opponent can place a piece there, it becomes an **outpost**: a strongly placed piece the opponent can only remove by trading. Knights love outposts in the centre, especially when supported by a pawn.',
+        ] },
+        { type: 'position', title: 'Evaluate it yourself', moves: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6'], caption: 'An Open Sicilian (Najdorf move order). Material is equal. Both kings are in the centre; White has more space and a central knight on d4; Black has a half-open c-file and flexible pawns. The position is roughly balanced, but notice how each side has clear plans.' },
+        { type: 'position', title: 'Clearly better for White', fen: 'r4rk1/pp3ppp/2n5/3p4/3P4/2N2N2/PP3PPP/2R2RK1 w - - 0 1', caption: 'Material is equal and the pawn structures are symmetrical, but White’s pieces are a little more active: the knight can jump to the strong e5 outpost and the rooks can take the central files. Small activity edges like this are how games are won.' },
+        { type: 'exercise', id: 'm02-l5-x1', noEngine: true, fen: 'r4rk1/pp3ppp/2n5/3p4/3P4/2N2N2/PP3PPP/2R2RK1 w - - 0 1', prompt: 'Improve your worst-placed piece: put a knight on the strong central outpost on e5.', solutions: ['Ne5'], hint: 'The f3 knight can jump to a central square supported by the d4 pawn.', explanation: '`Ne5` centralises the knight on an outpost: it is protected by the d4 pawn and cannot be attacked by a Black pawn (the d- and f-pawns are no longer able to challenge e5). A strong central knight is a lasting advantage.' },
+        ],
+      check: [
+        { id: 'm02-l5-q1', type: 'evaluate-position', prompt: 'White is up a pawn, but his king is exposed and Black has two rooks attacking it. Who is better?', options: ['White, because of the pawn', 'It depends on the attack: king safety can outweigh a pawn', 'Neither: material is the only factor', 'Black is always better'], answer: 1, explanation: 'Material is only the first item on the checklist. A concrete attack on the king can easily be worth more than a pawn.' },
+        { id: 'm02-l5-q2', type: 'multiple-choice', prompt: 'What is an outpost?', options: ['A square the opponent’s pawns can no longer attack, where your piece sits strongly', 'A pawn on the 7th rank', 'The rook’s starting square', 'A stalemate'], answer: 0, explanation: 'An outpost is a protected square that enemy pawns cannot challenge; knights especially love it.' },
+        { id: 'm02-l5-q3', type: 'multiple-choice', prompt: 'Which step comes first in the evaluation checklist?', options: ['Material', 'King safety', 'Pawn structure', 'Tempo'], answer: 0, explanation: 'Start with the simple count of material, then look at king safety, piece activity and pawn structure.' },
+      ],
+    },
+  ],
+  assessment: [
+    { id: 'm02-a1', type: 'multiple-choice', prompt: 'Which values are standard for knight, bishop, rook and queen?', options: ['3, 3, 5, 9', '3, 4, 5, 10', '2, 3, 4, 8', '3, 3, 6, 10'], answer: 0, explanation: 'The conventional scale is N 3, B 3, R 5, Q 9, pawn 1.' },
+    { id: 'm02-a2', type: 'best-move', prompt: 'Black’s queen is hanging. Win it.', fen: '4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1', bestMoves: ['Nxd5'], explanation: 'A knight takes an undefended queen: +9 for −0.' },
+    { id: 'm02-a3', type: 'multiple-choice', prompt: 'You are a piece up. Which strategy is best?', options: ['Trade pieces', 'Open the king’s position', 'Avoid all exchanges', 'Sacrifice another piece'], answer: 0, explanation: 'Simplify by trading pieces so your advantage is decisive.' },
+    { id: 'm02-a4', type: 'multiple-choice', prompt: 'A knight on a1 controls only 2 squares. What does this tell you?', options: ['It is passive and should be improved', 'It is perfectly placed', 'It cannot move', 'It is worth less'], answer: 0, explanation: 'Edge pieces control few squares. Improve your worst-placed piece.' },
+    { id: 'm02-a5', type: 'true-false', prompt: 'It is best to delay castling until the middlegame has settled.', answer: 1, explanation: 'False. Castling early keeps the king safe and connects the rooks. Légal’s Mate shows the cost of delay.' },
+    { id: 'm02-a6', type: 'multiple-choice', prompt: 'A bishop whose own pawns stand on its colour is called…', options: ['A bad bishop', 'A pinned bishop', 'An outpost', 'A fianchetto'], answer: 0, explanation: 'Its pawns block its diagonals.' },
+    { id: 'm02-a7', type: 'multiple-choice', prompt: 'Open positions usually favour…', options: ['Bishops and rooks', 'Knights over everything', 'Only the queen', 'Pawns'], answer: 0, explanation: 'Long-range pieces need open lines.' },
+    { id: 'm02-a8', type: 'best-move', prompt: 'Develop a knight toward the centre, attacking the e5 pawn.', moves: ['e4', 'e5'], bestMoves: ['Nf3'], explanation: 'Nf3 develops, attacks e5 and prepares castling.' },
+    { id: 'm02-a9', type: 'multiple-choice', prompt: 'What is the correct order of the evaluation checklist?', options: ['Material, king safety, activity, pawn structure', 'Pawns, material, kings, bishops', 'King safety only', 'Activity only'], answer: 0, explanation: 'Material → king safety → activity → structure.' },
+    { id: 'm02-a10', type: 'multiple-choice', prompt: 'What is a weak square?', options: ['A square that cannot be defended by a pawn', 'A square next to the king', 'A light square', 'A square on the edge'], answer: 0, explanation: 'Weak squares can be used as outposts by enemy pieces.' },
+  ],
+};

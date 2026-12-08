@@ -10,7 +10,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "verify:engine": "ENGINE=1 vitest run tests/engine-verify.test.ts --testTimeout=120000"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

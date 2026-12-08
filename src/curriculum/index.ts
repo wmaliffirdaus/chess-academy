@@ -1,8 +1,12 @@
 import type { Lesson, Module } from '../data/types';
 import type { Progress } from '../services/storage';
 import { module01 } from './module-01';
+import { module02 } from './module-02';
+import { module03 } from './module-03';
+import { module04 } from './module-04';
+import { module05 } from './module-05';
 
-export const modules: Module[] = [module01].sort((a, b) => a.number - b.number);
+export const modules: Module[] = [module01, module02, module03, module04, module05].sort((a, b) => a.number - b.number);
 
 export const getModule = (id: string) => modules.find((m) => m.id === id);
 export const allLessons: { module: Module; lesson: Lesson }[] = modules.flatMap((module) => module.lessons.map((lesson) => ({ module, lesson })));

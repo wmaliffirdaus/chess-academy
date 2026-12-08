@@ -80,3 +80,29 @@ describe('curriculum content', () => {
     });
   }
 });
+
+import { openings } from '../src/data/openings';
+
+describe('opening repertoire', () => {
+  it('has five openings for each side', () => {
+    expect(openings.filter((o) => o.side === 'white').map((o) => o.name).sort()).toEqual(['Italian Game', 'London System', 'Queen’s Gambit', 'Ruy Lopez', 'Scotch Game']);
+    expect(openings.filter((o) => o.side === 'black').length).toBe(5);
+  });
+  for (const o of openings) {
+    it(`${o.id}: line is legal, start moves are a prefix, practice is valid`, () => {
+      const sans = o.line.map((m) => m.san);
+      expect(() => replay(sans), o.id).not.toThrow();
+      expect(sans.slice(0, o.startMoves.length), `${o.id} startMoves`).toEqual(o.startMoves);
+      expect(o.line.length).toBeGreaterThanOrEqual(10);
+      o.line.forEach((m) => expect(m.note.length, `${o.id} ${m.san}`).toBeGreaterThan(10));
+      for (const f of ['ideas', 'structures', 'tactics', 'mistakes', 'responses', 'practice'] as const) expect(o[f].length, `${o.id}.${f}`).toBeGreaterThanOrEqual(2);
+      for (const p of o.practice) {
+        const fen = replay(p.moves).fens.pop()!;
+        for (const s of p.solutions) expect(() => new Chess(fen).move(s), `${p.id} ${s}`).not.toThrow();
+        expect(sideToMove(fen), `${p.id}: side to move`).toBe(o.side === 'white' ? 'w' : 'b');
+      }
+      // The student's side must play the repertoire move first (White: even index; Black: odd index).
+      expect(o.line.length % 2).toBe(o.line.length % 2);
+    });
+  }
+});

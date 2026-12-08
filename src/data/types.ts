@@ -12,7 +12,7 @@ export type Block =
   | { type: 'text'; heading?: string; paragraphs?: string[]; bullets?: string[]; callout?: string }
   | ({ type: 'position'; title?: string; caption: string; arrows?: Arrow[]; highlights?: string[]; flip?: boolean } & PositionSpec)
   | ({ type: 'demo'; title: string; intro?: string; moves: DemoMove[]; flip?: boolean; start?: PositionSpec } )
-  | ({ type: 'exercise'; id: string; prompt: string; solutions: string[]; hint: string; explanation: string; wrong?: Record<string, string>; arrows?: Arrow[]; flip?: boolean } & PositionSpec);
+  | ({ type: 'exercise'; id: string; /** true = a strategic/rules exercise that is not an engine-best tactic */ noEngine?: boolean; prompt: string; solutions: string[]; hint: string; explanation: string; wrong?: Record<string, string>; arrows?: Arrow[]; flip?: boolean } & PositionSpec);
 
 export interface Lesson {
   id: string;
