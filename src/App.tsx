@@ -9,6 +9,10 @@ const ModulePage = lazy(() => import('./pages/Learn/ModulePage'));
 const LessonPage = lazy(() => import('./pages/Lesson/LessonPage'));
 const AssessmentPage = lazy(() => import('./pages/Lesson/AssessmentPage'));
 const FreePlay = lazy(() => import('./pages/Play/FreePlay'));
+const Play = lazy(() => import('./pages/Play/Play'));
+const PlayComputer = lazy(() => import('./pages/Play/PlayComputer'));
+const GameReview = lazy(() => import('./pages/Play/GameReview'));
+const History = lazy(() => import('./pages/Play/History'));
 const Practice = lazy(() => import('./pages/Practice/Practice'));
 const Puzzles = lazy(() => import('./pages/Practice/Puzzles'));
 const Openings = lazy(() => import('./pages/Practice/Openings'));
@@ -45,7 +49,11 @@ export default function App() {
                 <Route path="/practice/endgames" element={<Endgames />} />
                 <Route path="/practice/calculation" element={<Calculation />} />
                 <Route path="/practice/prediction" element={<Prediction />} />
+                <Route path="/play" element={<Play />} />
+                <Route path="/play/computer" element={<PlayComputer />} />
                 <Route path="/play/free" element={<FreePlay />} />
+                <Route path="/play/history" element={<History />} />
+                <Route path="/play/review/:gameId" element={<GameReview />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
