@@ -20,11 +20,11 @@ function Explore({ o }: { o: Opening }) {
   return (
     <div className="grid gap-4">
       <DemoPlayer title={`${o.name}: main line`} intro="Step through the moves with the arrows. Every move has a purpose." moves={o.line} flip={o.side === 'black'} />
-      <section className="card p-4"><h2 className="mb-2 font-bold">Key ideas</h2><List items={o.ideas} /></section>
-      <section className="card p-4"><h2 className="mb-2 font-bold">Typical pawn structures</h2><List items={o.structures} /></section>
-      <section className="card p-4"><h2 className="mb-2 font-bold">Tactics to know</h2><List items={o.tactics} /></section>
+      <section className="card p-4"><h2 className="mb-2">Key ideas</h2><List items={o.ideas} /></section>
+      <section className="card p-4"><h2 className="mb-2">Typical pawn structures</h2><List items={o.structures} /></section>
+      <section className="card p-4"><h2 className="mb-2">Tactics to know</h2><List items={o.tactics} /></section>
       <section className="card p-4">
-        <h2 className="mb-2 font-bold">Common mistakes</h2>
+        <h2 className="mb-2">Common mistakes</h2>
         <ul className="space-y-3 text-[.95rem]">
           {o.mistakes.map((m) => (
             <li key={m.title}><p className="font-semibold">{m.title}</p><p className="muted"><Inline text={m.text} /></p>{m.moves && <p className="san mt-1 text-sm">{m.moves.join(' ')}</p>}</li>
@@ -32,7 +32,7 @@ function Explore({ o }: { o: Opening }) {
         </ul>
       </section>
       <section className="card p-4">
-        <h2 className="mb-2 font-bold">How to respond</h2>
+        <h2 className="mb-2">How to respond</h2>
         <ul className="space-y-2 text-[.95rem]">{o.responses.map((r) => <li key={r.when}><span className="font-semibold">{r.when}</span> <span className="muted">→ <Inline text={r.reply} /></span></li>)}</ul>
       </section>
     </div>
@@ -138,9 +138,9 @@ export default function OpeningPage() {
       <PageHeader title={o.name} eyebrow={`${o.side === 'white' ? 'White' : 'Black'} repertoire · ${o.eco}`} back={{ to: '/practice/openings', label: 'Openings' }}>
         {o.summary}{rec ? ` You have completed ${rec.completed} clean ${rec.completed === 1 ? 'run' : 'runs'}.` : ''}
       </PageHeader>
-      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Opening sections">
+      <div className="tabs" role="tablist" aria-label="Opening sections">
         {([['explore', 'Explore'], ['train', 'Train the line'], ['positions', 'Key positions']] as const).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} className={`btn btn-sm ${tab === id ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setTab(id)}>{label}</button>
+          <button key={id} role="tab" aria-selected={tab === id} className="tab" onClick={() => setTab(id)}>{label}</button>
         ))}
       </div>
       {tab === 'explore' && <Explore o={o} />}

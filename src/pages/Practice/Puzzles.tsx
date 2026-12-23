@@ -34,9 +34,9 @@ export default function Puzzles() {
   return (
     <div>
       <PageHeader title="Tactics trainer" eyebrow="Practice" back={{ to: '/practice', label: 'Practice' }}>
-        Every puzzle has a machine-verified solution. Try the move on the board; wrong moves are explained, and you can ask for a hint at any time.
+        Play your move on the board. Wrong moves are explained, and hints are there when you want one.
       </PageHeader>
-      <div className="card mb-4 flex flex-wrap gap-x-6 gap-y-1 p-3 text-sm" data-testid="puzzle-stats">
+      <div className="muted mb-4 flex flex-wrap gap-x-5 gap-y-1 text-sm tabular-nums" data-testid="puzzle-stats">
         <span><strong>{done}</strong>/{total} solved</span>
         <span><strong>{firstTry}</strong> solved first try</span>
         <span>Accuracy <strong>{done ? Math.round((firstTry / done) * 100) : 0}%</strong></span>

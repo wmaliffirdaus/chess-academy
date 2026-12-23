@@ -49,3 +49,15 @@ for (const size of [{ w: 768, h: 1024 }, { w: 800, h: 360 }, { w: 1023, h: 768 }
     }
   });
 }
+
+// The home panel shares its row with a board; its text column must never be squeezed into one word per line.
+for (const w of [360, 640, 768, 1023, 1280]) {
+  test(`home panel keeps a readable heading and a one-line action at ${w} px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    await go(page, '/');
+    const h1 = page.getByRole('heading', { level: 1 });
+    const lines = await h1.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(2);
+    expect((await page.getByTestId('continue-learning').boundingBox())!.height).toBeLessThanOrEqual(46);
+  });
+}

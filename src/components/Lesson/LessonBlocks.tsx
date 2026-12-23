@@ -13,7 +13,7 @@ import { actions, useProgress } from '../../services/storage';
 export function TextBlock({ block }: { block: Extract<Block, { type: 'text' }> }) {
   return (
     <section className="prose-ca">
-      {block.heading && <h2 className="mb-2 mt-1 text-lg font-bold">{block.heading}</h2>}
+      {block.heading && <h2 className="mb-2 mt-1 text-lg">{block.heading}</h2>}
       {block.paragraphs?.map((p, i) => <p key={i}><Inline text={p} /></p>)}
       {block.bullets && <ul>{block.bullets.map((b, i) => <li key={i}><Inline text={b} /></li>)}</ul>}
       {block.callout && <div className="callout"><Inline text={block.callout} /></div>}
@@ -25,7 +25,7 @@ export function PositionBlock({ block }: { block: Extract<Block, { type: 'positi
   const fen = useMemo(() => resolveFen(block), [block]);
   return (
     <figure className="card p-3 sm:p-4">
-      {block.title && <figcaption className="mb-2 font-bold">{block.title}</figcaption>}
+      {block.title && <figcaption className="display mb-3">{block.title}</figcaption>}
       <ChessBoard fen={fen} orientation={block.flip ? 'black' : 'white'} arrows={block.arrows} highlights={block.highlights} maxWidth={420} label={block.title ?? 'Example position'} />
       <p className="muted mt-3 text-[.93rem]"><Inline text={block.caption} /></p>
     </figure>
@@ -55,12 +55,12 @@ export function DemoPlayer({ title, intro, moves, start, flip, maxWidth = 440 }:
 
   return (
     <figure className="card p-3 sm:p-4" data-testid="demo-player">
-      <figcaption className="mb-2 flex items-center justify-between gap-2">
-        <span className="font-bold">{title}</span>
-        <span className="chip">Interactive demonstration</span>
+      <figcaption className="mb-3 flex items-center justify-between gap-2">
+        <span className="display text-[1.05rem]">{title}</span>
+        <span className="chip">Interactive</span>
       </figcaption>
       <ChessBoard fen={rep.fens[ply]} orientation={flip ? 'black' : 'white'} lastMove={mv ? [mv.from, mv.to] : null} arrows={mv ? [[mv.from, mv.to]] : []} maxWidth={maxWidth} label={title} />
-      <div className="mt-3 flex items-center justify-center gap-2">
+      <div className="mt-4 flex items-center justify-center gap-2">
         <BoardControls onFirst={() => { setPlaying(false); setPly(0); }} onPrev={() => { setPlaying(false); setPly((p) => Math.max(0, p - 1)); }} onNext={() => { setPlaying(false); setPly((p) => Math.min(total, p + 1)); }} onLast={() => { setPlaying(false); setPly(total); }} atStart={ply === 0} atEnd={ply === total} />
         <button className="btn btn-ghost btn-sm !px-3" onClick={() => { if (ply >= total) setPly(0); setPlaying((p) => !p); }} aria-label={playing ? 'Pause' : 'Auto-play'}>
           {playing ? <Pause size={18} /> : <Play size={18} />}
@@ -81,7 +81,7 @@ export function ExerciseBlock({ block }: { block: Extract<Block, { type: 'exerci
   return (
     <section className="card p-3 sm:p-4" data-testid="exercise">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="font-bold">Practice exercise</h3>
+        <h3 className="text-[1.05rem]">Practice exercise</h3>
         {done ? <span className="chip chip-success">Solved</span> : <span className="chip chip-gold">Your turn</span>}
       </div>
       <LineSolver

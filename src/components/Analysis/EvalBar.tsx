@@ -7,7 +7,7 @@ export const whiteShare = (cp: number) => 1 / (1 + Math.exp(-0.0035 * Math.max(-
 export function EvalBar({ cp }: { cp: number }) {
   const share = whiteShare(cp) * 100;
   return (
-    <div className="mb-1.5 flex h-2.5 overflow-hidden rounded-full border border-line bg-graphite"
+    <div className="mb-3 flex h-2.5 overflow-hidden rounded-full border border-line bg-graphite"
       role="img" aria-label={`Evaluation ${formatEval(cp)}. ${explainEval(cp)}`} data-testid="eval-bar">
       <div className="h-full bg-white transition-[width] duration-200" style={{ width: `${share}%` }} />
     </div>

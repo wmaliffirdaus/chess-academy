@@ -137,7 +137,7 @@ export default function GameReview() {
         <Link to="/play/history" className="muted text-sm font-semibold hover:underline">‹ Game history</Link>
         <p className="eyebrow">Game review · {game.result}</p>
       </div>
-      <h1 className="mb-3 text-xl font-bold">{game.white} vs {game.black}</h1>
+      <h1 className="mb-3 text-xl">{game.white} vs {game.black}</h1>
 
       <div className="review-grid">
         {/* The board stage stays pinned in view so the position is always visible while you read, scroll or tap moves. */}

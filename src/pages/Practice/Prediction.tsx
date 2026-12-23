@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { LevelMark } from '../../components/Level/LevelMark';
+import { MiniBoard } from '../../components/ChessBoard/MiniBoard';
 import { PageHeader } from '../../components/PageHeader';
 import { ChessBoard, type BoardMove } from '../../components/ChessBoard';
 import { VariationTree } from '../../components/Practice/VariationTree';
@@ -26,7 +28,6 @@ const PROMPT: Record<Step, string> = {
   counter: '6. Can your opponent counterattack?',
   summary: 'Review',
 };
-const LEVEL_CHIP = { beginner: 'chip-success', intermediate: 'chip-gold', advanced: 'chip-danger' } as const;
 
 function Feedback({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -103,7 +104,7 @@ function Run({ ex, onExit }: { ex: PredictionExercise; onExit: () => void }) {
     <div>
       <button className="btn btn-ghost btn-sm mb-3" onClick={onExit}>← All exercises</button>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-bold">{ex.title}</h2><span className={`chip ${LEVEL_CHIP[ex.level]}`}>{ex.level}</span>
+        <h2 className="text-lg">{ex.title}</h2><LevelMark level={ex.level} />
         <span className="muted ml-auto text-sm" data-testid="pred-score">Score {score}/{max}</span>
       </div>
       <ol className="mb-3 flex flex-wrap gap-1.5" aria-label="Steps">
@@ -187,7 +188,7 @@ function Run({ ex, onExit }: { ex: PredictionExercise; onExit: () => void }) {
       </div>
       {(step === 'summary' || step === 'after') && (
         <div className="mt-5">
-          <h3 className="mb-2 font-bold">Variation tree</h3>
+          <h3 className="mb-2">Variation tree</h3>
           <VariationTree candidates={ex.candidates} startFullmove={startFull} blackToMove={me === 'b'} />
         </div>
       )}
@@ -209,17 +210,20 @@ export default function Prediction() {
       {ex ? <Run key={ex.id} ex={ex} onExit={() => setActive(null)} /> : (
         <>
           <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Difficulty">
-            {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((l) => <button key={l} className={`chip ${level === l ? 'chip-active' : ''}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{l === 'all' ? 'Any level' : l}</button>)}
+            {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((l) => <button key={l} className={`chip ${level === l ? 'chip-active' : ''}`} aria-pressed={level === l} onClick={() => setLevel(l)}>{l === 'all' ? 'Any level' : l[0].toUpperCase() + l.slice(1)}</button>)}
           </div>
-          <ul className="grid gap-3 md:grid-cols-2" data-testid="prediction-list">
+          <ul className="ledger md:grid-cols-2" data-testid="prediction-list">
             {list.map((e) => {
               const r = p.predictions[e.id];
               return (
                 <li key={e.id}>
-                  <button className="card block h-full w-full p-4 text-left hover:border-slate" onClick={() => setActive(e.id)}>
-                    <div className="mb-1 flex items-center justify-between"><span className={`chip ${LEVEL_CHIP[e.level]}`}>{e.level}</span>{r && <span className="chip chip-success">Best {r.score}/{r.max}</span>}</div>
-                    <p className="font-bold">{e.title}</p>
-                    <p className="muted text-sm">{e.level === 'beginner' ? 'Predict one opponent move.' : e.level === 'intermediate' ? 'Predict the move, then choose your reply.' : 'Compare candidates and look for counterattacks.'}</p>
+                  <button className="ledger-row w-full text-left" onClick={() => setActive(e.id)}>
+                    <MiniBoard fen={resolveFen(e)} flip={resolveFen(e).split(' ')[1] === 'b'} className="w-20" />
+                    <span className="min-w-0 flex-1">
+                    <span className="mb-1 flex items-center justify-between gap-2"><LevelMark level={e.level} />{r && <span className="chip chip-success">Best {r.score}/{r.max}</span>}</span>
+                    <span className="display block">{e.title}</span>
+                    <span className="muted block text-sm">{e.level === 'beginner' ? 'Predict one opponent move.' : e.level === 'intermediate' ? 'Predict the move, then choose your reply.' : 'Compare candidates and look for counterattacks.'}</span>
+                    </span>
                   </button>
                 </li>
               );

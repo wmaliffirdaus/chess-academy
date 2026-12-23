@@ -20,7 +20,7 @@ export default defineConfig({
         short_name: 'Chess Academy',
         description:
           'A complete interactive chess learning platform covering openings, middlegame strategy, endgames, tactical training and opponent prediction.',
-        theme_color: '#303B43',
+        theme_color: '#222B32',
         background_color: '#303B43',
         display: 'standalone',
         orientation: 'portrait',
