@@ -37,7 +37,7 @@ export default function LessonPage() {
         {lesson.blocks.map((b, i) => renderBlock(b, `${lesson.id}-${i}`))}
         {lesson.check && lesson.check.length > 0 && (
           <section className="card p-4">
-            <h2 className="mb-3 text-lg font-bold">Knowledge check</h2>
+            <h2 className="mb-3 text-lg">Knowledge check</h2>
             <QuizRunner questions={lesson.check} title="Check your understanding" onFinish={() => setChecked(true)} finishLabel="Done" />
           </section>
         )}

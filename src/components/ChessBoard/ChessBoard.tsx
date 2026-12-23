@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Chessboard, defaultPieces, type ChessboardOptions } from 'react-chessboard';
+import { Chessboard, type ChessboardOptions } from 'react-chessboard';
 import { Chess, type Square } from 'chess.js';
 import { inCheckSquare, isPromotionMove, tryMove, legalTargets, type Move } from '../../chess/rules';
 import { useProgress } from '../../services/storage';
+import { DARK_SQUARE, LIGHT_SQUARE, pieces } from './pieces';
 
 export type BoardArrow = [string, string] | [string, string, string];
 export interface BoardMove { from: string; to: string; promotion?: string; san: string; fenAfter: string; move: Move }
@@ -30,8 +31,7 @@ export interface ChessBoardProps {
   className?: string;
 }
 
-const LIGHT = '#ebeeec';
-const DARK = '#7d95a5';
+const NOTATION: React.CSSProperties = { fontSize: 10, fontWeight: 700, lineHeight: 1 };
 const GOLD_ARROW = 'rgba(185,154,98,0.9)';
 
 export function ChessBoard({
@@ -107,9 +107,15 @@ export function ChessBoard({
     animationDurationInMs: 180,
     showNotation: settings.showCoordinates,
     squareStyles,
-    lightSquareStyle: { backgroundColor: LIGHT },
-    darkSquareStyle: { backgroundColor: DARK },
-    boardStyle: { borderRadius: 10, overflow: 'hidden', boxShadow: '0 0 0 1px #dde2e0' },
+    pieces,
+    lightSquareStyle: { backgroundColor: LIGHT_SQUARE },
+    darkSquareStyle: { backgroundColor: DARK_SQUARE },
+    lightSquareNotationStyle: { color: '#4a5f6d' },
+    darkSquareNotationStyle: { color: '#ffffff' },
+    alphaNotationStyle: { ...NOTATION, position: 'absolute', bottom: 2, right: 3, userSelect: 'none' },
+    numericNotationStyle: { ...NOTATION, position: 'absolute', top: 2, left: 3, userSelect: 'none' },
+    // The frame is a shadow, so it sits outside the squares and never covers them.
+    boardStyle: { borderRadius: 2, overflow: 'hidden', boxShadow: 'var(--board-frame)' },
     arrows: arrows.map(([startSquare, endSquare, color]) => ({ startSquare, endSquare, color: color ?? GOLD_ARROW })),
     allowDrawingArrows: false,
     clearArrowsOnPositionChange: false,
@@ -128,16 +134,16 @@ export function ChessBoard({
       role="group" aria-label={label ?? 'Chessboard'} data-testid="chessboard" data-fen={fen}>
       <Chessboard options={options} />
       {pendingPromo && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-[10px] bg-graphite/60" role="dialog" aria-label="Choose promotion piece">
+        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-sm bg-ink/70" role="dialog" aria-label="Choose promotion piece">
           <div className="card flex gap-2 p-3">
             {(['q', 'r', 'b', 'n'] as const).map((p) => {
-              const key = `${turn}${p.toUpperCase()}` as keyof typeof defaultPieces;
+              const key = `${turn}${p.toUpperCase()}` as keyof typeof pieces;
               return (
                 <button key={p} type="button" aria-label={`Promote to ${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[p]}`}
                   data-testid={`promo-${p}`}
                   className="h-16 w-16 rounded-lg border border-line bg-mist hover:border-gold"
                   onClick={() => attempt(pendingPromo.from, pendingPromo.to, p)}>
-                  {defaultPieces[key]({ svgStyle: { width: '100%', height: '100%' } })}
+                  {pieces[key]({ svgStyle: { width: '100%', height: '100%' } })}
                 </button>
               );
             })}

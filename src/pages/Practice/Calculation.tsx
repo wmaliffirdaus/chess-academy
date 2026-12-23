@@ -35,7 +35,7 @@ export default function Calculation() {
       <PageHeader title="Calculation training" eyebrow="Practice" back={{ to: '/practice', label: 'Practice' }}>
         Strong players calculate forcing moves first: <strong>C</strong>hecks, <strong>C</strong>aptures, <strong>T</strong>hreats. Use the CCT sweep, pick your candidate, then play the line.
       </PageHeader>
-      <p className="card mb-4 p-3 text-sm"><strong>{done}</strong>/{calculation.length} exercises solved</p>
+      <p className="muted mb-4 text-sm tabular-nums"><strong>{done}</strong>/{calculation.length} exercises solved</p>
       <details className="card mb-4 p-3 text-sm">
         <summary className="cursor-pointer font-semibold">CCT checklist: what to do before every move</summary>
         <ol className="muted mt-2 list-decimal space-y-1 pl-5">

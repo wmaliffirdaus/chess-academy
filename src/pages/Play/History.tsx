@@ -34,7 +34,7 @@ export default function History() {
         Every game you finish is saved on this device. Import a PGN from another site to review it here.
       </PageHeader>
       <section className="card mb-5 p-4" aria-labelledby="imp">
-        <h2 id="imp" className="mb-2 font-bold">Import a game (PGN)</h2>
+        <h2 id="imp" className="mb-2">Import a game (PGN)</h2>
         <textarea aria-label="PGN text" className="min-h-28 w-full rounded-lg border border-line p-2 font-mono text-xs" placeholder={'[Event "My game"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *'} value={text} onChange={(e) => setText(e.target.value)} />
         {err && <p className="feedback-bad mt-2 rounded-lg p-2 text-sm" role="alert">{err}</p>}
         <div className="mt-2 flex flex-wrap gap-2">

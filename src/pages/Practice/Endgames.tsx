@@ -18,7 +18,7 @@ export default function Endgames() {
       <PageHeader title="Endgame challenges" eyebrow="Practice" back={{ to: '/practice', label: 'Practice' }}>
         Classic endings, each verified against a chess engine: the first move is the best one and the result (win or draw) is what the goal says.
       </PageHeader>
-      <p className="card mb-4 p-3 text-sm"><strong>{done}</strong>/{endgames.length} endgames solved</p>
+      <p className="muted mb-4 text-sm tabular-nums"><strong>{done}</strong>/{endgames.length} endgames solved</p>
       <SolverTrainer
         items={items} solved={(id) => !!p.endgames[id]?.solved}
         groups={[{ id: 'win', label: 'Win it' }, { id: 'draw', label: 'Hold the draw' }]}

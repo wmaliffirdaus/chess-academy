@@ -39,7 +39,7 @@ export default function FreePlay() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-start">
         <div>
           <ChessBoard fen={g.fen} orientation={g.orientation} canMove={g.outcome.over && g.atLive ? 'none' : 'both'} onMove={onMove} lastMove={g.lastMove} label="Free-play board" />
-          <div className="mt-3">
+          <div className="mt-4">
             <BoardControls onFlip={g.flip} onUndo={() => g.undo()} onRestart={() => g.restart()} canUndo={g.sans.length > 0}
               onFirst={() => g.setPly(0)} onPrev={() => g.setPly(Math.max(0, g.ply - 1))} onNext={() => g.setPly(Math.min(g.sans.length, g.ply + 1))} onLast={() => g.setPly(g.sans.length)}
               atStart={g.ply === 0} atEnd={g.atLive} />

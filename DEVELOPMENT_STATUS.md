@@ -8,16 +8,24 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 | 1 Foundation | architecture, design system, navigation, dashboard, storage | DONE |
 | 2 Chess core | board with tap-to-move, chess.js validation, special moves, PGN/FEN, rules + perft tests | DONE |
 | 3 Curriculum | 12 modules, 70 lessons, 104 exercises, 278 quiz questions | DONE |
-| 4 Training | 59 puzzles, 10 openings (5 White / 5 Black), 9 endgames, 10 calculation, 10 prediction exercises | DONE |
+| 4 Training | 65 puzzles, 10 openings (5 White / 5 Black), 9 endgames, 10 calculation, 10 prediction exercises | DONE |
 | 5 Advanced | Stockfish 19 play (5 levels), labelled fallback engine, analysis, history, PGN import/export, profile, achievements | DONE |
 | 6 Mobile | PWA manifest, service worker, offline, Android 360/412 px checks | DONE (verified in Chromium; not tested on a physical device) |
-| 7 Release | QA, README, CI/CD workflow, repo | DONE except live deployment (see below) |
+| 7 Release | QA, README, CI/CD workflow, repo | DONE (see deployment status) |
 
 ## Test results (last run)
 - `npm test`: 181 passed (rules, perft, all curriculum/puzzle/opening/endgame data, position legality).
 - `npm run verify:engine`: 162 passed. Covers puzzles, endgames, calculation, prediction and engine-checkable lesson exercises at depth 13. Module 1 (rules/notation) and exercises flagged `noEngine` are excluded.
-- `npm run test:e2e`: 58 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
-- `npm run build`: passes (typecheck + PWA build, 59 precache entries ~2.7 MB).
+- `npm run test:e2e`: 63 passed (navigation at 360/412 px with no horizontal scroll, persistence, lessons and quizzes, all trainers, computer game with take-back, basic-engine fallback, PGN import and analysis, manifest, offline reload).
+- `npm run build`: passes (typecheck + PWA build, 56 precache entries ~2.7 MB).
+
+## Premium redesign
+- Palette from the spec is unchanged (graphite, slate, mist, white, muted gold). Deeper graphite now frames the app: header, side rail, tab bar, opening panels and the board frame. Gold marks the main action, progress and the active item; red and green are kept for wrong and right.
+- Real positions on the main screens: `MiniBoard` draws the lesson, module, puzzle, opening and exercise previews from the app's own data (`src/chess/preview.ts`).
+- Board: ivory and ink pieces, slate squares, dark frame drawn outside the squares, clearer coordinates.
+- Lists replace the repeated card grids; difficulty is a three-bar mark; filters are one swipeable row on phones so the board sits higher.
+- Headings use a serif already on the device (no font files or new packages), so the exact typeface differs between phones.
+- Fixed on the way: objectives lists had lost their bullet points.
 
 ## Post-release fixes (Show solution and game analysis)
 - **Show solution (root causes):** (1) a pending 450 ms opponent-reply timer was never cancelled, so it moved the board after the solution was shown or after "Try again"; (2) reveal played only the first move of a mate-in-2/3, and nothing at all mid-line; (3) the reset effect depended on the `line` array's identity, so lessons and opening exercises (which pass a fresh array every render) wiped the revealed solution immediately; (4) the solver re-searched the mating tree on the main thread (13-54 s freeze on mate-in-3). Now: stale timers are cancelled, the full solution plays as a step-through player (back / play / next) from the current position, the reset keys on the line's content, and the stored verified line is used while the player is on it.
@@ -31,7 +39,9 @@ Source of truth: `Chess_Academy_Master_Development_Prompt.pdf`. Updated after ev
 - Module 10 Lucena exercise: Stockfish preferred `Rd1+` (also winning), so it is now the first accepted answer. Module 9 square-rule exercise: both `a5` and `Ka2` win and the engine prefers the king move at depth 13, so that exercise is excluded from the engine check (`noEngine`) rather than changed.
 
 ## Deployment status
-- Branch `ccr-4d24bb1d-gq8prf` is pushed and is currently the repository's only branch (and default). There is no `main` yet, so the workflow (which triggers on `main` and manually) has never run. The repository is private, so Pages needs a paid plan or a public repo. Nothing has been merged, no pull request opened, and GitHub Pages has NOT been enabled, so there is no verified live URL yet. The workflow runs once the work is on `main` and Pages source is set to GitHub Actions.
+- `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The latest `main` run (`aea93c3`) succeeded.
+- The redesign is on branch `ccr-4d24bb1d-gq8prf` and goes live once it is merged into `main`.
+- The live page itself has not been opened from the development environment (its network blocks `github.io`).
 
 ## Known limitations
 - No perpetual-check/stalemate-trick endgame exercise; triangulation is text-only.

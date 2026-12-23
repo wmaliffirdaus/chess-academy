@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Circle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { LineSolver } from '../Puzzle/LineSolver';
+import { LevelMark } from '../Level/LevelMark';
 import type { Level } from '../../data/types';
 
 export interface TrainerItem {
@@ -8,8 +9,6 @@ export interface TrainerItem {
   instruction: string; explanation: string; hints?: string[]; wrong?: Record<string, string>;
   alternatives?: string[]; mateIn?: number; badge?: string;
 }
-
-const LEVEL_CHIP = { beginner: 'chip-success', intermediate: 'chip-gold', advanced: 'chip-danger' } as const;
 
 interface Props {
   items: TrainerItem[];
@@ -50,28 +49,23 @@ export function SolverTrainer({ items, solved, onResult, groups, initialId, empt
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Filters">
-        {groups && (
-          <>
+      {groups && <div className="chip-row mb-2" role="group" aria-label="Filters">
             <button className={`chip ${group === 'all' ? 'chip-active' : ''}`} onClick={() => setGroup('all')} aria-pressed={group === 'all'}>All</button>
             {groups.map((g) => <button key={g.id} className={`chip ${group === g.id ? 'chip-active' : ''}`} onClick={() => setGroup(g.id)} aria-pressed={group === g.id}>{g.label}</button>)}
-          </>
-        )}
-      </div>
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Difficulty">
+      </div>}
+      <div className="chip-row" role="group" aria-label="Difficulty">
         {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((l) => (
-          <button key={l} className={`chip ${level === l ? 'chip-active' : ''}`} onClick={() => setLevel(l)} aria-pressed={level === l}>{l === 'all' ? 'Any level' : l}</button>
+          <button key={l} className={`chip ${level === l ? 'chip-active' : ''}`} onClick={() => setLevel(l)} aria-pressed={level === l}>{l === 'all' ? 'Any level' : l[0].toUpperCase() + l.slice(1)}</button>
         ))}
-        <span className="muted ml-auto text-sm" data-testid="trainer-count">{solvedCount}/{filtered.length} solved</span>
       </div>
 
       {!selected ? <p className="card muted p-4">{emptyText}</p> : (
         <>
-          <div className="mb-3 flex items-center gap-2">
+          <div className="mb-4 mt-4 flex items-center gap-2">
             <button className="btn btn-ghost btn-sm !px-2" onClick={() => go(-1)} aria-label="Previous"><ChevronLeft size={18} /></button>
             <div className="min-w-0 flex-1 text-center">
-              <p className="truncate font-bold" data-testid="trainer-title">{selected.title}</p>
-              <p className="muted text-xs">{idx + 1} of {filtered.length} <span className={`chip ml-1 ${LEVEL_CHIP[selected.level]}`}>{selected.level}</span>{selected.badge && <span className="chip ml-1">{selected.badge}</span>}</p>
+              <p className="display truncate text-lg" data-testid="trainer-title">{selected.title}</p>
+              <p className="muted flex items-center justify-center gap-2 text-xs"><span className="tabular-nums">{idx + 1} of {filtered.length}</span><LevelMark level={selected.level} />{selected.badge && <span className="chip ml-1">{selected.badge}</span>}</p>
             </div>
             <button className="btn btn-ghost btn-sm !px-2" onClick={() => go(1)} aria-label="Next"><ChevronRight size={18} /></button>
           </div>
@@ -83,14 +77,17 @@ export function SolverTrainer({ items, solved, onResult, groups, initialId, empt
         </>
       )}
 
-      <button className="btn btn-ghost btn-sm mt-5" onClick={() => setShowList((s) => !s)} aria-expanded={showList}>{showList ? 'Hide' : 'Show'} all exercises</button>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <button className="btn btn-ghost btn-sm" onClick={() => setShowList((s) => !s)} aria-expanded={showList}>{showList ? 'Hide' : 'Show'} all exercises</button>
+      <span className="muted text-sm tabular-nums" data-testid="trainer-count">{solvedCount}/{filtered.length} solved</span>
+      </div>
       {showList && (
         <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
           {filtered.map((i) => (
             <li key={i.id}>
               <button className={`card flex w-full items-center gap-2 p-2.5 text-left text-sm ${i.id === selected?.id ? 'border-slate' : ''}`} onClick={() => { setCurrent(i.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                 {solved(i.id) ? <CheckCircle2 size={16} className="text-success" aria-label="Solved" /> : <Circle size={16} className="text-slate" aria-label="Not solved" />}
-                <span className="flex-1 truncate">{i.title}</span><span className={`chip ${LEVEL_CHIP[i.level]}`}>{i.level}</span>
+                <span className="flex-1 truncate">{i.title}</span><LevelMark level={i.level} />
               </button>
             </li>
           ))}

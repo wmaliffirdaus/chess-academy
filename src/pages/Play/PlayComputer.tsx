@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Cpu, Flag, Save, Undo2 } from 'lucide-react';
+import { AlertTriangle, Check, Flag, Save, Undo2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { ChessBoard, type BoardMove } from '../../components/ChessBoard';
+import { pieces } from '../../components/ChessBoard/pieces';
 import { BoardControls } from '../../components/ChessBoard/BoardControls';
 import { MoveHistory } from '../../components/MoveHistory/MoveHistory';
 import { useChessGame } from '../../hooks/useChessGame';
@@ -83,17 +84,19 @@ export default function PlayComputer() {
         <PageHeader title="Play the computer" eyebrow="Play" back={{ to: '/play', label: 'Play' }}>
           Choose a strength and a colour. You can take moves back at any time: this is a practice game.
         </PageHeader>
-        <div className="grid gap-2" role="radiogroup" aria-label="Difficulty">
-          {LEVELS.map((l) => (
-            <button key={l.id} role="radio" aria-checked={level.id === l.id} onClick={() => setLevel(l)} className={`card flex items-center gap-3 p-3 text-left ${level.id === l.id ? '!border-graphite ring-2 ring-gold' : ''}`} data-testid={`level-${l.id}`}>
-              <Cpu size={20} className="text-slate" aria-hidden="true" /><span><span className="block font-bold">{l.name}</span><span className="muted text-sm">{l.blurb}</span></span>
+        <div className="ledger" role="radiogroup" aria-label="Difficulty">
+          {LEVELS.map((l, i) => (
+            <button key={l.id} role="radio" aria-checked={level.id === l.id} onClick={() => setLevel(l)} className={`ledger-row items-center text-left ${level.id === l.id ? '!bg-ink text-white' : ''}`} data-testid={`level-${l.id}`}>
+              <span className="w-9 shrink-0" aria-hidden="true">{pieces[`w${'PNBRQ'[i]}`]({ svgStyle: { display: 'block', width: '100%', height: '100%' } })}</span>
+              <span className="min-w-0 flex-1"><span className={`display block ${level.id === l.id ? '!text-white' : ''}`}>{l.name}</span><span className={`text-sm ${level.id === l.id ? 'text-fog' : 'muted'}`}>{l.blurb}</span></span>
+              {level.id === l.id && <Check size={20} className="shrink-0 text-gold-bright" aria-hidden="true" />}
             </button>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Your colour">
           {(['white', 'black', 'random'] as const).map((c) => <button key={c} role="radio" aria-checked={choice === c} className={`chip ${choice === c ? 'chip-active' : ''}`} onClick={() => setChoice(c)}>{c === 'random' ? 'Random colour' : `Play ${c}`}</button>)}
         </div>
-        <button className="btn btn-primary mt-5" onClick={start} data-testid="start-game">Start game</button>
+        <button className="btn btn-gold mt-6 w-full sm:w-auto" onClick={start} data-testid="start-game">Start game</button>
       </div>
     );
   }
@@ -112,7 +115,7 @@ export default function PlayComputer() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-start">
         <div>
           <ChessBoard fen={g.fen} orientation={g.orientation} canMove={over || thinking || !g.atLive ? 'none' : user} onMove={onMove} lastMove={g.lastMove} label="Game board" />
-          <div className="mt-3">
+          <div className="mt-4">
             <BoardControls onFlip={g.flip} onFirst={() => g.setPly(0)} onPrev={() => g.setPly(Math.max(0, g.ply - 1))} onNext={() => g.setPly(Math.min(g.sans.length, g.ply + 1))} onLast={() => g.setPly(g.sans.length)} atStart={g.ply === 0} atEnd={g.atLive} />
           </div>
         </div>

@@ -23,15 +23,15 @@ const Calculation = lazy(() => import('./pages/Practice/Calculation'));
 const Prediction = lazy(() => import('./pages/Practice/Prediction'));
 
 function NotFound() {
-  return <div className="card p-6 text-center"><h1 className="text-xl font-bold">Page not found</h1><p className="muted mt-1">Use the navigation to get back on track.</p></div>;
+  return <div className="card p-6 text-center"><h1 className="text-xl">Page not found</h1><p className="muted mt-1">Use the navigation to get back on track.</p></div>;
 }
 
 export default function App() {
   return (
     <HashRouter>
       <div className="min-h-screen">
-        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-surface/95 px-4 py-2.5 backdrop-blur md:hidden">
-          <LogoMark size={30} /> <span className="font-bold">Chess Academy</span>
+        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-white/10 bg-ink px-4 py-2.5 text-white md:hidden">
+          <LogoMark size={30} /> <span className="display text-[1.05rem] !text-white">Chess Academy</span>
         </header>
         <Navigation />
         <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 md:ml-56 md:w-auto md:max-w-none md:px-8 md:pb-10 lg:mx-auto lg:w-full lg:pl-72 lg:pr-8">
